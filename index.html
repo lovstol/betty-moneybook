@@ -4,34 +4,34 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="베티 머니북" />
-  <meta name="theme-color" content="#0f172a" />
-  <title>베티 머니북 · 올인원 재무·비즈니스</title>
+  <meta name="theme-color" content="#0b1120" />
+  <title>베티 머니북 · 올인원 자산·투자</title>
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" type="image/png" href="apple-touch-icon.png" />
   <style>
     :root {
-      --bg: #f4f6f9;
+      --bg: #f2f4f7;
       --card: #ffffff;
-      --ink: #0f172a;
-      --muted: #64748b;
-      --line: #e2e8f0;
+      --ink: #111827;
+      --muted: #6b7280;
+      --line: #e5e7eb;
       --primary: #2563eb;
       --primary-soft: #eff6ff;
-      --up: #ef4444;
-      --up-soft: #fef2f2;
+      --up: #e11d48;
+      --up-soft: #fff1f2;
       --down: #2563eb;
       --down-soft: #eff6ff;
-      --emerald: #10b981;
+      --emerald: #059669;
       --emerald-soft: #ecfdf5;
-      --amber: #f59e0b;
+      --amber: #d97706;
       --amber-soft: #fffbeb;
-      --purple: #7c3aed;
+      --purple: #6d28d9;
       --purple-soft: #f5f3ff;
-      --radius: 18px;
+      --radius: 20px;
       --safe-b: env(safe-area-inset-bottom, 16px);
-      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-t: env(safe-area-inset-top, 12px);
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
@@ -41,28 +41,61 @@
       font-size: 14px; line-height: 1.45;
       overscroll-behavior-y: contain;
     }
+
+    /* LOCK SCREEN */
+    .lock-screen {
+      position: fixed; inset: 0; z-index: 100;
+      background: linear-gradient(160deg, #0b1120 0%, #172554 100%);
+      color: #fff; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; padding: 24px;
+    }
+    .lock-screen.hidden { display: none; }
+    .lock-icon {
+      width: 56px; height: 56px; border-radius: 18px;
+      background: rgba(255,255,255,0.12); display: flex; align-items: center; justify-content: center;
+      font-size: 26px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.18);
+    }
+    .lock-title { font-size: 20px; font-weight: 800; margin: 0 0 6px; letter-spacing: -0.3px; }
+    .lock-sub { font-size: 13px; color: rgba(255,255,255,0.72); margin: 0 0 26px; text-align: center; }
+    .pin-dots { display: flex; gap: 16px; margin-bottom: 30px; }
+    .pin-dot {
+      width: 14px; height: 14px; border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.45); transition: 0.15s;
+    }
+    .pin-dot.filled { background: #fff; border-color: #fff; transform: scale(1.1); }
+    .keypad {
+      display: grid; grid-template-columns: repeat(3, 76px); gap: 14px;
+    }
+    .key {
+      height: 62px; border-radius: 20px; border: none;
+      background: rgba(255,255,255,0.1); color: #fff;
+      font-size: 22px; font-weight: 700; cursor: pointer;
+      backdrop-filter: blur(8px); transition: 0.1s;
+    }
+    .key:active { background: rgba(255,255,255,0.25); transform: scale(0.96); }
+    .key.ghost { background: transparent; font-size: 14px; color: rgba(255,255,255,0.75); }
+
     .app {
       max-width: 480px; margin: 0 auto; min-height: 100dvh;
-      padding-top: calc(12px + var(--safe-t));
-      padding-bottom: calc(86px + var(--safe-b));
+      padding-top: calc(8px + var(--safe-t));
+      padding-bottom: calc(88px + var(--safe-b));
     }
     header.topbar {
       display: flex; align-items: center; justify-content: space-between;
-      padding: 6px 18px 12px;
+      padding: 8px 18px 12px;
     }
     .brand { display: flex; align-items: center; gap: 10px; }
     .brand-badge {
       width: 36px; height: 36px; border-radius: 12px;
-      background: linear-gradient(135deg, #0f172a, #2563eb);
+      background: linear-gradient(135deg, #0b1120, #2563eb);
       color: #fff; font-weight: 800; font-size: 16px;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(37,99,235,0.22);
     }
-    .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+    .brand h1 { margin: 0; font-size: 17px; font-weight: 800; letter-spacing: -0.4px; }
     .brand p { margin: 0; font-size: 11px; color: var(--muted); }
     .icon-btn {
       border: 1px solid var(--line); background: var(--card); color: var(--ink);
-      border-radius: 12px; padding: 7px 11px; font-size: 12px; font-weight: 600;
+      border-radius: 12px; padding: 7px 11px; font-size: 12px; font-weight: 700;
       cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
     }
 
@@ -72,42 +105,42 @@
 
     .card {
       background: var(--card); border-radius: var(--radius);
-      padding: 16px; border: 1px solid rgba(226,232,240,0.8);
-      box-shadow: 0 2px 10px rgba(15,23,42,0.03);
+      padding: 16px 18px; border: 1px solid rgba(229,231,235,0.7);
+      box-shadow: 0 2px 12px rgba(17,24,39,0.03);
     }
     .hero-card {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #1d4ed8 100%);
+      background: linear-gradient(135deg, #0b1120 0%, #1e293b 55%, #1d4ed8 100%);
       color: #fff; border: none;
-      box-shadow: 0 10px 24px rgba(15,23,42,0.18);
+      box-shadow: 0 12px 28px rgba(11,17,32,0.22);
     }
-    .hero-label { font-size: 12px; opacity: 0.8; display: flex; justify-content: space-between; align-items: center; }
-    .hero-amount { font-size: 28px; font-weight: 800; margin: 6px 0 12px; letter-spacing: -0.6px; }
+    .hero-label { font-size: 12px; opacity: 0.78; display: flex; justify-content: space-between; align-items: center; }
+    .hero-amount { font-size: 30px; font-weight: 800; margin: 6px 0 12px; letter-spacing: -0.8px; }
+    .alloc-bar {
+      height: 8px; border-radius: 999px; background: rgba(255,255,255,0.15);
+      overflow: hidden; display: flex; margin-bottom: 12px;
+    }
     .hero-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .hero-pill {
-      background: rgba(255,255,255,0.1); border-radius: 12px; padding: 8px 10px;
-      backdrop-filter: blur(6px);
+      background: rgba(255,255,255,0.1); border-radius: 14px; padding: 9px 10px;
     }
-    .hero-pill span { display: block; font-size: 10px; opacity: 0.78; }
+    .hero-pill span { display: block; font-size: 10px; opacity: 0.75; }
     .hero-pill strong { display: block; font-size: 13px; margin-top: 2px; font-weight: 700; }
 
-    .card-head {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .card-title { font-size: 15px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+    .card-title { font-size: 15px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px; letter-spacing: -0.2px; }
     .card-sub { font-size: 11px; color: var(--muted); }
 
     .seg {
-      display: flex; background: #e2e8f0; border-radius: 12px; padding: 3px; gap: 3px;
+      display: flex; background: #e5e7eb; border-radius: 14px; padding: 3px; gap: 3px;
     }
     .seg button {
-      flex: 1; border: none; background: transparent; padding: 8px 6px;
-      border-radius: 9px; font-size: 12px; font-weight: 700; color: var(--muted);
+      flex: 1; border: none; background: transparent; padding: 9px 6px;
+      border-radius: 11px; font-size: 12px; font-weight: 700; color: var(--muted);
       cursor: pointer; transition: 0.15s;
     }
     .seg button.active {
       background: var(--card); color: var(--ink);
-      box-shadow: 0 1px 4px rgba(15,23,42,0.08);
+      box-shadow: 0 2px 6px rgba(17,24,39,0.07);
     }
 
     .subpanel { display: none; flex-direction: column; gap: 12px; }
@@ -115,85 +148,85 @@
 
     .ticker-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
     .ticker-box {
-      background: #f8fafc; border: 1px solid var(--line); border-radius: 14px;
-      padding: 10px 12px;
+      background: #f8fafc; border: 1px solid #edf0f5; border-radius: 15px; padding: 11px 12px;
     }
-    .ticker-name { font-size: 11px; color: var(--muted); font-weight: 600; display: flex; justify-content: space-between; }
-    .ticker-price { font-size: 15px; font-weight: 800; margin-top: 3px; }
+    .ticker-name { font-size: 11px; color: var(--muted); font-weight: 700; display: flex; justify-content: space-between; }
+    .ticker-price { font-size: 15px; font-weight: 800; margin-top: 4px; letter-spacing: -0.3px; }
+    .ticker-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
     .ticker-chg { font-size: 11px; font-weight: 700; margin-top: 2px; }
     .up { color: var(--up); }
     .down { color: var(--down); }
 
     .btn {
-      border: none; border-radius: 12px; padding: 11px 14px;
+      border: none; border-radius: 13px; padding: 12px 14px;
       font-size: 13px; font-weight: 700; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn-primary { background: var(--primary); color: #fff; }
     .btn-emerald { background: var(--emerald); color: #fff; }
     .btn-amber { background: var(--amber); color: #fff; }
-    .btn-dark { background: #0f172a; color: #fff; }
-    .btn-ghost { background: #f1f5f9; color: var(--ink); }
+    .btn-dark { background: #111827; color: #fff; }
+    .btn-ghost { background: #f3f4f6; color: var(--ink); }
     .btn-danger { background: #fee2e2; color: #b91c1c; }
-    .btn-sm { padding: 6px 10px; font-size: 11px; border-radius: 9px; }
+    .btn-sm { padding: 7px 11px; font-size: 11px; border-radius: 10px; }
     .btn-full { width: 100%; }
 
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .form-full { grid-column: 1 / -1; }
     label.field { display: flex; flex-direction: column; gap: 4px; font-size: 11px; font-weight: 700; color: var(--muted); }
     input, select, textarea {
-      width: 100%; border: 1px solid var(--line); border-radius: 11px;
-      padding: 9px 11px; font-size: 13px; font-family: inherit; color: var(--ink);
+      width: 100%; border: 1px solid var(--line); border-radius: 12px;
+      padding: 10px 12px; font-size: 13px; font-family: inherit; color: var(--ink);
       background: #fff; outline: none;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--primary); }
-    textarea { resize: vertical; min-height: 70px; }
+    textarea { resize: vertical; min-height: 76px; }
 
     .list { display: flex; flex-direction: column; gap: 8px; }
     .row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 11px 12px; border-radius: 14px; background: #f8fafc; border: 1px solid #eef2f6;
+      padding: 12px 13px; border-radius: 15px; background: #f8fafc; border: 1px solid #eef2f6;
     }
     .row-main { min-width: 0; flex: 1; }
     .row-title { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .row-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .row-right { text-align: right; flex-shrink: 0; }
     .row-amt { font-size: 14px; font-weight: 800; }
-    .del-btn {
-      border: none; background: transparent; color: #94a3b8; font-size: 15px;
-      cursor: pointer; padding: 4px 6px;
-    }
+    .del-btn { border: none; background: transparent; color: #9ca3af; font-size: 15px; cursor: pointer; padding: 4px 6px; }
 
-    .tag {
-      display: inline-block; padding: 2px 7px; border-radius: 999px;
-      font-size: 10px; font-weight: 700; background: #e2e8f0; color: #334155;
-    }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700; background: #e5e7eb; color: #374151; }
     .tag-blue { background: var(--primary-soft); color: var(--primary); }
     .tag-green { background: var(--emerald-soft); color: #047857; }
     .tag-amber { background: var(--amber-soft); color: #b45309; }
     .tag-purple { background: var(--purple-soft); color: var(--purple); }
 
-    .progress-wrap { width: 100%; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; margin-top: 6px; }
-    .progress-bar { height: 100%; background: linear-gradient(90deg, #10b981, #2563eb); border-radius: 999px; }
+    .progress-wrap { width: 100%; height: 8px; background: #e5e7eb; border-radius: 999px; overflow: hidden; margin-top: 6px; }
+    .progress-bar { height: 100%; border-radius: 999px; }
 
     .stat-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .stat-box { background: #f8fafc; border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; }
+    .stat-box { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
     .stat-box span { font-size: 11px; color: var(--muted); display: block; }
-    .stat-box strong { font-size: 16px; font-weight: 800; display: block; margin-top: 2px; }
+    .stat-box strong { font-size: 17px; font-weight: 800; display: block; margin-top: 3px; letter-spacing: -0.3px; }
 
     .empty { text-align: center; padding: 20px 10px; color: var(--muted); font-size: 12px; }
+
+    /* PORTFOLIO BAR */
+    .pf-row { display: flex; flex-direction: column; gap: 4px; padding: 8px 0; border-bottom: 1px solid #f1f5f9; }
+    .pf-row:last-child { border-bottom: none; }
+    .pf-head { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+    .pf-track { height: 9px; background: #f1f5f9; border-radius: 999px; position: relative; overflow: hidden; }
+    .pf-fill { height: 100%; border-radius: 999px; }
 
     nav.bottom {
       position: fixed; left: 50%; transform: translateX(-50%); bottom: 0;
       width: 100%; max-width: 480px;
-      background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      background: rgba(255,255,255,0.94); backdrop-filter: blur(14px);
       border-top: 1px solid var(--line);
       display: grid; grid-template-columns: repeat(5, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-b));
-      z-index: 40;
+      padding: 7px 6px calc(7px + var(--safe-b)); z-index: 40;
     }
     nav.bottom button {
-      border: none; background: transparent; padding: 5px 2px;
+      border: none; background: transparent; padding: 4px 2px;
       display: flex; flex-direction: column; align-items: center; gap: 2px;
       color: var(--muted); font-size: 10px; font-weight: 700; cursor: pointer;
     }
@@ -201,24 +234,50 @@
     nav.bottom button.active { color: var(--primary); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(15,23,42,0.5);
+      position: fixed; inset: 0; background: rgba(11,17,32,0.55);
       display: none; align-items: flex-end; justify-content: center; z-index: 60;
+      backdrop-filter: blur(3px);
     }
     .modal-backdrop.open { display: flex; }
     .modal {
       width: 100%; max-width: 480px; background: #fff;
-      border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + var(--safe-b));
-      max-height: 85dvh; overflow-y: auto;
+      border-radius: 24px 24px 0 0; padding: 20px 18px calc(24px + var(--safe-b));
+      max-height: 86dvh; overflow-y: auto;
     }
     .toast {
-      position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(84px + var(--safe-b));
-      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
-      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 70;
+      position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(86px + var(--safe-b));
+      background: #111827; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; opacity: 0; pointer-events: none; transition: 0.2s; z-index: 90;
     }
     .toast.show { opacity: 1; }
   </style>
 </head>
 <body>
+
+<!-- APP LOCK SCREEN -->
+<div class="lock-screen" id="lockScreen">
+  <div class="lock-icon">🔒</div>
+  <h2 class="lock-title" id="lockTitle">베티 머니북 잠금</h2>
+  <p class="lock-sub" id="lockSub">4자리 비밀번호를 입력해 주세요</p>
+  <div class="pin-dots" id="pinDots">
+    <div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div><div class="pin-dot"></div>
+  </div>
+  <div class="keypad">
+    <button class="key" onclick="pressPin('1')">1</button>
+    <button class="key" onclick="pressPin('2')">2</button>
+    <button class="key" onclick="pressPin('3')">3</button>
+    <button class="key" onclick="pressPin('4')">4</button>
+    <button class="key" onclick="pressPin('5')">5</button>
+    <button class="key" onclick="pressPin('6')">6</button>
+    <button class="key" onclick="pressPin('7')">7</button>
+    <button class="key" onclick="pressPin('8')">8</button>
+    <button class="key" onclick="pressPin('9')">9</button>
+    <button class="key ghost" onclick="clearPin()">지우기</button>
+    <button class="key" onclick="pressPin('0')">0</button>
+    <button class="key ghost" onclick="backPin()">←</button>
+  </div>
+</div>
+
 <div class="app">
   <header class="topbar">
     <div class="brand">
@@ -230,7 +289,8 @@
     </div>
     <div style="display:flex; gap:6px;">
       <button class="icon-btn" onclick="refreshMarkets()">🔄 시세</button>
-      <button class="icon-btn" onclick="openSettings()">⚙️ 백업</button>
+      <button class="icon-btn" onclick="lockApp()">🔒</button>
+      <button class="icon-btn" onclick="openSettings()">⚙️</button>
     </div>
   </header>
 
@@ -239,10 +299,11 @@
     <section id="tab-home" class="section active">
       <div class="card hero-card">
         <div class="hero-label">
-          <span>내 전체 순자산 합계</span>
-          <span class="tag" style="background:rgba(255,255,255,0.16); color:#fff;">기기 내 안전 저장</span>
+          <span>내 전체 순자산</span>
+          <span class="tag" style="background:rgba(255,255,255,0.16); color:#fff;">PIN 보호중</span>
         </div>
         <div class="hero-amount" id="heroTotal">0원</div>
+        <div class="alloc-bar" id="heroBar"></div>
         <div class="hero-grid">
           <div class="hero-pill"><span>주식·코인</span><strong id="heroInvest">0원</strong></div>
           <div class="hero-pill"><span>적금·퇴직금</span><strong id="heroSave">0원</strong></div>
@@ -250,14 +311,14 @@
         </div>
       </div>
 
-      <!-- 복권 오늘 2천원 퀵 체크 -->
-      <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#fde68a;">
+      <!-- 오늘의 복권 2천원 -->
+      <div class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7); border-color:#fde68a; padding:13px 16px;">
         <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
           <div>
             <div style="font-size:14px; font-weight:800; color:#92400e;">🍀 오늘의 복권 2,000원</div>
             <div style="font-size:11px; color:#b45309;" id="homeLottoStatus">아직 오늘 기록이 없어요</div>
           </div>
-          <button class="btn btn-amber btn-sm" onclick="quickLotto()">+ 2,000원 기록</button>
+          <button class="btn btn-amber btn-sm" onclick="quickLotto()">+ 2,000원 체크</button>
         </div>
       </div>
 
@@ -270,16 +331,19 @@
         <div class="ticker-grid" id="liveMarketGrid"></div>
       </div>
 
-      <!-- 대장주 매일 보기 -->
+      <!-- 승연님 관심주 · 대장주 시세 -->
       <div class="card">
         <div class="card-head">
-          <h2 class="card-title">🏆 오늘의 대장주</h2>
-          <button class="btn btn-ghost btn-sm" onclick="openLeaderModal()">시세 수정</button>
+          <div>
+            <h2 class="card-title">🏆 내 투자주 · 대장주 현시세</h2>
+            <span class="card-sub">국내 12/1 종가 · 미국 11/30 종가 (실시간 환율 환산)</span>
+          </div>
+          <button class="btn btn-ghost btn-sm" onclick="openLeaderModal()">수정</button>
         </div>
         <div class="ticker-grid" id="leaderGrid"></div>
         <div style="display:flex; gap:6px; margin-top:10px;">
-          <a href="https://m.stock.naver.com/" target="_blank" class="btn btn-ghost btn-sm" style="flex:1; text-decoration:none;">네이버 증권 ↗</a>
           <a href="https://tossinvest.com/" target="_blank" class="btn btn-ghost btn-sm" style="flex:1; text-decoration:none;">토스증권 ↗</a>
+          <a href="https://m.stock.naver.com/" target="_blank" class="btn btn-ghost btn-sm" style="flex:1; text-decoration:none;">네이버 증권 ↗</a>
         </div>
       </div>
     </section>
@@ -292,70 +356,25 @@
         <button onclick="switchSub('ledger','save',this)">🏦 적금·퇴직금</button>
       </div>
 
-      <!-- 가계부 -->
       <div id="ledger-spend" class="subpanel active">
         <div class="stat-row">
           <div class="stat-box"><span>이번 달 지출</span><strong class="up" id="monthOut">0원</strong></div>
           <div class="stat-box"><span>이번 달 수입</span><strong class="down" id="monthIn">0원</strong></div>
         </div>
+        <button class="btn btn-primary btn-full" onclick="openModal('modalTx')">+ 가계부 내역 쓰기</button>
         <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">📝 가계부 쓰기</h2>
-            <span class="card-sub">체크카드별 분류</span>
-          </div>
-          <div class="form-grid">
-            <label class="field">구분
-              <select id="txType"><option value="out">지출</option><option value="in">수입</option></select>
-            </label>
-            <label class="field">결제수단 (체크카드)
-              <select id="txCard">
-                <option>토스뱅크 체크</option><option>카카오뱅크 체크</option>
-                <option>국민 체크</option><option>신한 체크</option>
-                <option>농협 체크</option><option>계좌이체/현금</option>
-              </select>
-            </label>
-            <label class="field">카테고리
-              <select id="txCat">
-                <option>식비·카페</option><option>생활·마트</option><option>아이들</option>
-                <option>교통·주유</option><option>뷰티·쇼핑</option><option>고정비·통신</option>
-                <option>급여·부수입</option><option>기타</option>
-              </select>
-            </label>
-            <label class="field">금액(원)
-              <input type="number" id="txAmt" placeholder="예: 8500" inputmode="numeric" />
-            </label>
-            <label class="field form-full">내용 메모
-              <input type="text" id="txMemo" placeholder="예: 점심 김밥, 아이 학용품" />
-            </label>
-          </div>
-          <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="addTx()">가계부에 기록하기</button>
-        </div>
-        <div class="card">
-          <div class="card-head"><h2 class="card-title">최근 내역</h2><span class="card-sub" id="txCount">0건</span></div>
+          <div class="card-head"><h2 class="card-title">최근 카드·현금 내역</h2><span class="card-sub" id="txCount">0건</span></div>
           <div class="list" id="txList"></div>
         </div>
       </div>
 
-      <!-- 데이트통장 -->
       <div id="ledger-date" class="subpanel">
         <div class="card">
           <div class="card-head">
-            <h2 class="card-title">💑 데이트통장 현황</h2>
-            <span class="tag tag-purple">토스 모임계좌</span>
+            <div><h2 class="card-title">💑 데이트통장</h2><span class="card-sub">토스 모임계좌</span></div>
+            <button class="btn btn-dark btn-sm" onclick="openModal('modalDate')">+ 입출금 기록</button>
           </div>
-          <div style="font-size:26px; font-weight:800; margin-bottom:10px;" id="dateBalance">0원</div>
-          <div class="form-grid">
-            <label class="field">구분
-              <select id="dtType"><option value="in">입금 (+)</option><option value="out">지출 (-)</option></select>
-            </label>
-            <label class="field">금액(원)
-              <input type="number" id="dtAmt" placeholder="예: 50000" inputmode="numeric" />
-            </label>
-            <label class="field form-full">메모
-              <input type="text" id="dtMemo" placeholder="예: 12월 회비, 전주 카페 데이트" />
-            </label>
-          </div>
-          <button class="btn btn-dark btn-full" style="margin-top:10px;" onclick="addDateTx()">데이트통장 기록</button>
+          <div style="font-size:28px; font-weight:800; letter-spacing:-0.6px;" id="dateBalance">0원</div>
         </div>
         <div class="card">
           <div class="card-head"><h2 class="card-title">입출금 내역</h2></div>
@@ -363,60 +382,59 @@
         </div>
       </div>
 
-      <!-- 적금 & 퇴직금 -->
       <div id="ledger-save" class="subpanel">
         <div class="card">
-          <div class="card-head"><h2 class="card-title">🏦 적금 노트</h2><span class="card-sub" id="savingTotal">총 0원</span></div>
-          <div class="form-grid">
-            <label class="field">적금명<input id="svName" placeholder="예: 토스 자유적금" /></label>
-            <label class="field">현재 납입액(원)<input type="number" id="svCur" placeholder="1200000" inputmode="numeric" /></label>
-            <label class="field">목표액(원)<input type="number" id="svGoal" placeholder="3600000" inputmode="numeric" /></label>
-            <label class="field">이율·만기 메모<input id="svMeta" placeholder="연 4.0% · 26.12 만기" /></label>
+          <div class="card-head">
+            <div><h2 class="card-title">🏦 적금 노트</h2><span class="card-sub" id="savingTotal">총 0원</span></div>
+            <button class="btn btn-emerald btn-sm" onclick="openModal('modalSaving')">+ 적금 추가</button>
           </div>
-          <button class="btn btn-emerald btn-full" style="margin-top:10px;" onclick="addSaving()">적금 추가/업데이트</button>
-          <div class="list" id="savingList" style="margin-top:12px;"></div>
+          <div class="list" id="savingList"></div>
         </div>
-
         <div class="card">
-          <div class="card-head"><h2 class="card-title">💼 퇴직금 현황</h2><span class="tag tag-blue">노후/비상자산</span></div>
-          <div class="form-grid">
-            <label class="field">예상/누적 퇴직금(원)<input type="number" id="retAmt" placeholder="예: 15000000" inputmode="numeric" /></label>
-            <label class="field">계좌유형<select id="retType"><option>회사 적립 (DB/DC)</option><option>IRP 개인형</option><option>기타</option></select></label>
-            <label class="field form-full">메모 (기준일·수익률 등)<input id="retNote" placeholder="예: 2026-12 기준 예상액" /></label>
+          <div class="card-head">
+            <div><h2 class="card-title">💼 퇴직금 현황</h2><span class="card-sub" id="retSummary">미입력</span></div>
+            <button class="btn btn-primary btn-sm" onclick="openModal('modalRetire')">수정</button>
           </div>
-          <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="saveRetire()">퇴직금 저장</button>
+          <div style="font-size:24px; font-weight:800;" id="retDisplay">0원</div>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: INVEST (STOCKS, COINS, NOTES) -->
+    <!-- TAB 3: INVEST -->
     <section id="tab-invest" class="section">
       <div class="seg">
-        <button class="active" onclick="switchSub('invest','stocks',this)">📊 내 주식</button>
-        <button onclick="switchSub('invest','coins',this)">🪙 내 코인</button>
+        <button class="active" onclick="switchSub('invest','portfolio',this)">🎯 포트폴리오</button>
+        <button onclick="switchSub('invest','stocks',this)">📊 보유주식</button>
+        <button onclick="switchSub('invest','coins',this)">🪙 코인</button>
         <button onclick="switchSub('invest','notes',this)">📓 투자노트</button>
       </div>
 
-      <!-- 주식 -->
-      <div id="invest-stocks" class="subpanel active">
+      <!-- PORTFOLIO STRATEGY -->
+      <div id="invest-portfolio" class="subpanel active">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">🎯 내 투자주 맞춤 포트폴리오</h2>
+              <span class="card-sub">승연님 보유 9종목 기반 리밸런싱 가이드</span>
+            </div>
+            <button class="btn btn-ghost btn-sm" onclick="loadMyTossPreset()">9종목 세팅</button>
+          </div>
+          <div id="portfolioBars"></div>
+          <div style="margin-top:12px; padding:11px 12px; border-radius:14px; background:#f8fafc; font-size:12px; color:#334155;">
+            <strong>💡 포트폴리오 리딩</strong><br/>
+            현재 엔비디아 1종목 비중이 70%대라 변동성이 커요. 추가 매수는 <strong>QQQ · PLUS 미국S&P500성장주(목표 40%)</strong> 위주로 모아가고, <strong>AI·빅테크(엔비디아·MSFT·글로벌AI반도체 40%)</strong> + <strong>위성 성장주(테슬라·아이온큐·덱스콤 20%)</strong> 균형을 맞추는 걸 추천해요.
+          </div>
+        </div>
+      </div>
+
+      <div id="invest-stocks" class="subpanel">
         <div class="stat-row">
           <div class="stat-box"><span>주식 총 평가금</span><strong id="stockTotal">0원</strong></div>
           <div class="stat-box"><span>총 평가손익</span><strong id="stockProfit">0원</strong></div>
         </div>
-        <div class="card">
-          <div class="card-head">
-            <h2 class="card-title">종목 기록</h2>
-            <button class="btn btn-ghost btn-sm" onclick="openSettings()">JSON 불러오기</button>
-          </div>
-          <div class="form-grid">
-            <label class="field">종목명<input id="stName" placeholder="예: 엔비디아" /></label>
-            <label class="field">시장<select id="stMarket"><option>해외</option><option>국내</option></select></label>
-            <label class="field">보유 수량<input type="number" step="any" id="stQty" placeholder="11.126" inputmode="decimal" /></label>
-            <label class="field">현재 평가금(원)<input type="number" id="stVal" placeholder="2263908" inputmode="numeric" /></label>
-            <label class="field">평가손익(원)<input type="number" id="stPnl" placeholder="116487" /></label>
-            <label class="field">수익률(%)<input type="number" step="any" id="stPct" placeholder="5.4" /></label>
-          </div>
-          <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="addStock()">종목 저장하기</button>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-primary" style="flex:1;" onclick="openModal('modalStock')">+ 종목 추가</button>
+          <button class="btn btn-ghost" onclick="loadMyTossPreset()">토스 9종목 불러오기</button>
         </div>
         <div class="card">
           <div class="card-head"><h2 class="card-title">보유 주식 전체</h2><span class="card-sub" id="stockCount">0종목</span></div>
@@ -424,46 +442,20 @@
         </div>
       </div>
 
-      <!-- 내 코인 -->
       <div id="invest-coins" class="subpanel">
         <div class="stat-row">
           <div class="stat-box"><span>코인 총 평가금</span><strong id="coinTotal">0원</strong></div>
           <div class="stat-box"><span>매수원금 대비</span><strong id="coinProfit">0원</strong></div>
         </div>
+        <button class="btn btn-primary btn-full" onclick="openModal('modalCoin')">+ 보유 코인 추가</button>
         <div class="card">
-          <div class="card-head"><h2 class="card-title">내 코인 추가</h2><span class="card-sub">업비트 시세 자동계산</span></div>
-          <div class="form-grid">
-            <label class="field">코인
-              <select id="cnSym">
-                <option value="KRW-BTC">비트코인 (BTC)</option>
-                <option value="KRW-ETH">이더리움 (ETH)</option>
-                <option value="KRW-XRP">리플 (XRP)</option>
-                <option value="KRW-SOL">솔라나 (SOL)</option>
-                <option value="KRW-DOGE">도지코인 (DOGE)</option>
-              </select>
-            </label>
-            <label class="field">보유 수량<input type="number" step="any" id="cnQty" placeholder="0.015" inputmode="decimal" /></label>
-            <label class="field form-full">총 매수금액(원)<input type="number" id="cnCost" placeholder="예: 1500000" inputmode="numeric" /></label>
-          </div>
-          <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="addCoin()">코인 저장하기</button>
-        </div>
-        <div class="card">
-          <div class="card-head"><h2 class="card-title">보유 코인 현황</h2></div>
+          <div class="card-head"><h2 class="card-title">내 코인 현황 (업비트 연동)</h2></div>
           <div class="list" id="coinList"></div>
         </div>
       </div>
 
-      <!-- 투자노트 -->
       <div id="invest-notes" class="subpanel">
-        <div class="card">
-          <div class="card-head"><h2 class="card-title">📓 투자노트 쓰기</h2></div>
-          <div class="form-grid">
-            <label class="field">제목/종목<input id="ntTitle" placeholder="예: 엔비디아 비중 조절 기준" /></label>
-            <label class="field">분류<select id="ntTag"><option>매수원칙</option><option>매도복기</option><option>시장메모</option><option>코인메모</option></select></label>
-            <label class="field form-full">메모<textarea id="ntBody" placeholder="왜 샀는지, 언제 팔지, 느낀 점을 적어두세요."></textarea></label>
-          </div>
-          <button class="btn btn-dark btn-full" style="margin-top:10px;" onclick="addNote()">노트 저장</button>
-        </div>
+        <button class="btn btn-dark btn-full" onclick="openModal('modalNote')">+ 투자노트 작성</button>
         <div class="card">
           <div class="card-head"><h2 class="card-title">기록된 투자노트</h2></div>
           <div class="list" id="noteList"></div>
@@ -473,25 +465,16 @@
 
     <!-- TAB 4: LOTTERY -->
     <section id="tab-lotto" class="section">
-      <div class="card" style="background:linear-gradient(135deg,#065f46,#10b981); color:#fff; border:none;">
+      <div class="card" style="background:linear-gradient(135deg,#065f46,#059669); color:#fff; border:none;">
         <div style="font-size:12px; opacity:0.85;">매일 2,000원 복권 현황</div>
-        <div style="font-size:26px; font-weight:800; margin:4px 0 10px;" id="lottoNet">순수익 0원</div>
+        <div style="font-size:28px; font-weight:800; margin:4px 0 12px;" id="lottoNet">순수익 0원</div>
         <div class="hero-grid">
           <div class="hero-pill"><span>누적 구매</span><strong id="lottoSpent">0원</strong></div>
           <div class="hero-pill"><span>누적 당첨</span><strong id="lottoWon">0원</strong></div>
-          <div class="hero-pill"><span>구매 일수</span><strong id="lottoDays">0일</strong></div>
+          <div class="hero-pill"><span>구매 횟수</span><strong id="lottoDays">0회</strong></div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-head"><h2 class="card-title">🍀 복권 구매 · 당첨 기록</h2></div>
-        <div class="form-grid">
-          <label class="field">종류<select id="ltKind"><option>로또 6/45</option><option>스피또</option><option>연금복권</option></select></label>
-          <label class="field">구매액(원)<input type="number" id="ltSpent" value="2000" inputmode="numeric" /></label>
-          <label class="field">당첨금(원)<input type="number" id="ltWon" value="0" inputmode="numeric" /></label>
-          <label class="field">날짜<input type="date" id="ltDate" /></label>
-        </div>
-        <button class="btn btn-emerald btn-full" style="margin-top:10px;" onclick="addLotto()">복권 기록하기</button>
-      </div>
+      <button class="btn btn-emerald btn-full" onclick="openModal('modalLotto')">+ 복권 구매 · 당첨 기록</button>
       <div class="card">
         <div class="card-head"><h2 class="card-title">최근 복권 내역</h2></div>
         <div class="list" id="lottoList"></div>
@@ -500,9 +483,9 @@
 
     <!-- TAB 5: BUSINESS -->
     <section id="tab-biz" class="section">
-      <div class="card" style="background:linear-gradient(135deg,#4c1d95,#7c3aed); color:#fff; border:none;">
-        <div style="font-size:12px; opacity:0.85;">비즈니스 4대 파이프라인 (이번 달 합계)</div>
-        <div style="font-size:28px; font-weight:800; margin:4px 0 10px;" id="bizMonthTotal">0원</div>
+      <div class="card" style="background:linear-gradient(135deg,#4c1d95,#6d28d9); color:#fff; border:none;">
+        <div style="font-size:12px; opacity:0.85;">비즈니스 4대 파이프라인 (이번 달)</div>
+        <div style="font-size:28px; font-weight:800; margin:4px 0 12px;" id="bizMonthTotal">0원</div>
         <div class="hero-grid" style="grid-template-columns:repeat(2,1fr);">
           <div class="hero-pill"><span>🥤 피엠피트라인</span><strong id="bizPmSum">0원</strong></div>
           <div class="hero-pill"><span>🛒 쿠팡파트너스</span><strong id="bizCoupangSum">0원</strong></div>
@@ -510,25 +493,7 @@
           <div class="hero-pill"><span>🟢 애드포스트</span><strong id="bizAdpostSum">0원</strong></div>
         </div>
       </div>
-
-      <div class="card">
-        <div class="card-head"><h2 class="card-title">💼 수익 · 실적 기록하기</h2></div>
-        <div class="form-grid">
-          <label class="field">채널
-            <select id="bzChan">
-              <option value="pm">🥤 피엠피트라인 (PM)</option>
-              <option value="coupang">🛒 쿠팡파트너스</option>
-              <option value="adsense">🌐 구글 애드센스</option>
-              <option value="adpost">🟢 네이버 애드포스트</option>
-            </select>
-          </label>
-          <label class="field">금액(원 환산)<input type="number" id="bzAmt" placeholder="예: 125000" inputmode="numeric" /></label>
-          <label class="field">날짜<input type="date" id="bzDate" /></label>
-          <label class="field">메모 (PV·클릭·직급 등)<input id="bzNote" placeholder="예: 오토십 1건, IMM 도전" /></label>
-        </div>
-        <button class="btn btn-primary btn-full" style="margin-top:10px;" onclick="addBiz()">비즈니스 실적 추가</button>
-      </div>
-
+      <button class="btn btn-primary btn-full" onclick="openModal('modalBiz')">+ 비즈니스 실적 기록</button>
       <div class="card">
         <div class="card-head"><h2 class="card-title">최근 비즈니스 기록</h2></div>
         <div class="list" id="bizList"></div>
@@ -545,34 +510,149 @@
   </nav>
 </div>
 
-<!-- SETTINGS / BACKUP MODAL -->
-<div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this)closeSettings()">
+<!-- INPUT MODALS (KEEP UI CLEAN!) -->
+<div class="modal-backdrop" id="modalTx" onclick="if(event.target===this)closeModal('modalTx')">
   <div class="modal">
-    <div class="card-head">
-      <h2 class="card-title">⚙️ 데이터 백업 · 불러오기</h2>
-      <button class="icon-btn" onclick="closeSettings()">닫기</button>
+    <div class="card-head"><h2 class="card-title">💳 가계부 기록</h2><button class="icon-btn" onclick="closeModal('modalTx')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">구분<select id="txType"><option value="out">지출</option><option value="in">수입</option></select></label>
+      <label class="field">결제수단<select id="txCard"><option>토스뱅크</option><option>케이뱅크</option><option>카카오페이</option><option>체크카드 기타</option><option>현금</option></select></label>
+      <label class="field">카테고리<select id="txCat"><option>식비·카페</option><option>생활·마트</option><option>아이들</option><option>교통·주유</option><option>뷰티·쇼핑</option><option>고정비·통신</option><option>급여·부수입</option><option>기타</option></select></label>
+      <label class="field">금액(원)<input type="number" id="txAmt" placeholder="8500" inputmode="numeric" /></label>
+      <label class="field form-full">내용 메모<input type="text" id="txMemo" placeholder="예: 점심 김밥" /></label>
     </div>
-    <p style="font-size:12px; color:var(--muted); margin-top:0;">
-      모든 금액과 기록은 외부 서버가 아닌 승연님 아이폰 브라우저에만 저장돼요. 가끔 JSON으로 백업하거나, 피클이 만들어 준 초기 데이터 JSON을 붙여넣어 바로 불러올 수 있어요.
-    </p>
-    <div style="display:flex; gap:8px; margin-bottom:10px;">
-      <button class="btn btn-primary btn-sm" style="flex:1;" onclick="exportData()">📤 JSON 복사/다운로드</button>
-      <button class="btn btn-danger btn-sm" onclick="resetAll()">🗑️ 전체 초기화</button>
-    </div>
-    <label class="field">JSON 데이터 붙여넣기 (주식 9종목 등 가져오기)
-      <textarea id="importBox" placeholder='{"stocks":[...]} 형태를 붙여넣고 아래 버튼을 누르세요'></textarea>
-    </label>
-    <button class="btn btn-dark btn-full" style="margin-top:10px;" onclick="importData()">📥 데이터 합쳐서 불러오기</button>
+    <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="addTx()">저장하기</button>
   </div>
 </div>
 
-<!-- LEADER STOCKS MODAL -->
-<div class="modal-backdrop" id="leaderModal" onclick="if(event.target===this)closeLeaderModal()">
+<div class="modal-backdrop" id="modalDate" onclick="if(event.target===this)closeModal('modalDate')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">💑 데이트통장 기록</h2><button class="icon-btn" onclick="closeModal('modalDate')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">구분<select id="dtType"><option value="in">입금 (+)</option><option value="out">지출 (-)</option></select></label>
+      <label class="field">금액(원)<input type="number" id="dtAmt" placeholder="50000" inputmode="numeric" /></label>
+      <label class="field form-full">메모<input type="text" id="dtMemo" placeholder="예: 12월 회비" /></label>
+    </div>
+    <button class="btn btn-dark btn-full" style="margin-top:12px;" onclick="addDateTx()">저장하기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalSaving" onclick="if(event.target===this)closeModal('modalSaving')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">🏦 적금 추가</h2><button class="icon-btn" onclick="closeModal('modalSaving')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">적금명<input id="svName" placeholder="토스 자유적금" /></label>
+      <label class="field">현재 납입액(원)<input type="number" id="svCur" placeholder="1200000" inputmode="numeric" /></label>
+      <label class="field">목표액(원)<input type="number" id="svGoal" placeholder="3600000" inputmode="numeric" /></label>
+      <label class="field">이율·만기<input id="svMeta" placeholder="연 4.0% · 26.12" /></label>
+    </div>
+    <button class="btn btn-emerald btn-full" style="margin-top:12px;" onclick="addSaving()">저장하기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalRetire" onclick="if(event.target===this)closeModal('modalRetire')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">💼 퇴직금 현황 수정</h2><button class="icon-btn" onclick="closeModal('modalRetire')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">예상/누적 퇴직금(원)<input type="number" id="retAmt" inputmode="numeric" /></label>
+      <label class="field">유형<select id="retType"><option>회사 적립 (DB/DC)</option><option>IRP 개인형</option><option>기타</option></select></label>
+      <label class="field form-full">메모<input id="retNote" placeholder="2026-12 기준" /></label>
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="saveRetire()">저장하기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalStock" onclick="if(event.target===this)closeModal('modalStock')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">📊 주식 종목 추가</h2><button class="icon-btn" onclick="closeModal('modalStock')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">종목명<input id="stName" placeholder="엔비디아" /></label>
+      <label class="field">분류<select id="stCat"><option value="ai">AI·빅테크</option><option value="etf">지수 ETF</option><option value="growth">성장 위성주</option><option value="etc">기타·리츠</option></select></label>
+      <label class="field">시장<select id="stMarket"><option>해외</option><option>국내</option></select></label>
+      <label class="field">보유 수량<input type="number" step="any" id="stQty" placeholder="11.126" inputmode="decimal" /></label>
+      <label class="field">평가금(원)<input type="number" id="stVal" placeholder="2263908" inputmode="numeric" /></label>
+      <label class="field">평가손익(원)<input type="number" id="stPnl" placeholder="116487" /></label>
+      <label class="field form-full">수익률(%)<input type="number" step="any" id="stPct" placeholder="5.4" /></label>
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="addStock()">저장하기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalCoin" onclick="if(event.target===this)closeModal('modalCoin')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">🪙 코인 추가</h2><button class="icon-btn" onclick="closeModal('modalCoin')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">코인<select id="cnSym"><option value="KRW-BTC">비트코인 (BTC)</option><option value="KRW-ETH">이더리움 (ETH)</option><option value="KRW-XRP">리플 (XRP)</option><option value="KRW-SOL">솔라나 (SOL)</option><option value="KRW-DOGE">도지코인 (DOGE)</option></select></label>
+      <label class="field">수량<input type="number" step="any" id="cnQty" placeholder="0.015" inputmode="decimal" /></label>
+      <label class="field form-full">매수원금(원)<input type="number" id="cnCost" placeholder="1500000" inputmode="numeric" /></label>
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="addCoin()">저장하기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalNote" onclick="if(event.target===this)closeModal('modalNote')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">📓 투자노트 쓰기</h2><button class="icon-btn" onclick="closeModal('modalNote')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">제목<input id="ntTitle" placeholder="엔비디아 비중 조절 기준" /></label>
+      <label class="field">분류<select id="ntTag"><option>매수원칙</option><option>매도복기</option><option>시장메모</option><option>코인메모</option></select></label>
+      <label class="field form-full">내용<textarea id="ntBody" placeholder="매수 이유와 목표가를 적어두세요."></textarea></label>
+    </div>
+    <button class="btn btn-dark btn-full" style="margin-top:12px;" onclick="addNote()">저장하기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalLotto" onclick="if(event.target===this)closeModal('modalLotto')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">🍀 복권 기록</h2><button class="icon-btn" onclick="closeModal('modalLotto')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">종류<select id="ltKind"><option>로또 6/45</option><option>스피또</option><option>연금복권</option></select></label>
+      <label class="field">구매액(원)<input type="number" id="ltSpent" value="2000" inputmode="numeric" /></label>
+      <label class="field">당첨금(원)<input type="number" id="ltWon" value="0" inputmode="numeric" /></label>
+      <label class="field">날짜<input type="date" id="ltDate" /></label>
+    </div>
+    <button class="btn btn-emerald btn-full" style="margin-top:12px;" onclick="addLotto()">저장하기</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="modalBiz" onclick="if(event.target===this)closeModal('modalBiz')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">💼 비즈니스 실적</h2><button class="icon-btn" onclick="closeModal('modalBiz')">닫기</button></div>
+    <div class="form-grid">
+      <label class="field">채널<select id="bzChan"><option value="pm">🥤 피엠피트라인 (PM)</option><option value="coupang">🛒 쿠팡파트너스</option><option value="adsense">🌐 구글 애드센스</option><option value="adpost">🟢 네이버 애드포스트</option></select></label>
+      <label class="field">금액(원)<input type="number" id="bzAmt" placeholder="125000" inputmode="numeric" /></label>
+      <label class="field">날짜<input type="date" id="bzDate" /></label>
+      <label class="field">메모<input id="bzNote" placeholder="오토십 1건" /></label>
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="addBiz()">저장하기</button>
+  </div>
+</div>
+
+<!-- SETTINGS / PIN / BACKUP MODAL -->
+<div class="modal-backdrop" id="settingsModal" onclick="if(event.target===this)closeModal('settingsModal')">
   <div class="modal">
     <div class="card-head">
-      <h2 class="card-title">🏆 대장주 기준가 수정</h2>
-      <button class="icon-btn" onclick="closeLeaderModal()">닫기</button>
+      <h2 class="card-title">⚙️ 잠금 · 백업 · 불러오기</h2>
+      <button class="icon-btn" onclick="closeModal('settingsModal')">닫기</button>
     </div>
+    <div style="display:flex; gap:8px; margin-bottom:12px;">
+      <button class="btn btn-dark btn-sm" style="flex:1;" onclick="resetPinFlow()">🔑 비밀번호 재설정</button>
+      <button class="btn btn-primary btn-sm" style="flex:1;" onclick="exportData()">📤 JSON 백업</button>
+    </div>
+    <label class="field">JSON 데이터 붙여넣기
+      <textarea id="importBox" placeholder='{"stocks":[...]} 붙여넣기'></textarea>
+    </label>
+    <div style="display:flex; gap:8px; margin-top:10px;">
+      <button class="btn btn-primary" style="flex:1;" onclick="importData()">📥 불러오기</button>
+      <button class="btn btn-danger" onclick="resetAll()">초기화</button>
+    </div>
+  </div>
+</div>
+
+<!-- LEADER EDIT MODAL -->
+<div class="modal-backdrop" id="leaderModal" onclick="if(event.target===this)closeModal('leaderModal')">
+  <div class="modal">
+    <div class="card-head"><h2 class="card-title">🏆 관심주 시세 수정</h2><button class="icon-btn" onclick="closeModal('leaderModal')">닫기</button></div>
     <div id="leaderEditList" class="list"></div>
     <button class="btn btn-primary btn-full" style="margin-top:12px;" onclick="saveLeaders()">저장하기</button>
   </div>
@@ -581,40 +661,100 @@
 <div class="toast" id="toast"></div>
 
 <script>
-const KEY = 'betty_wealth_v1';
+const KEY = 'betty_wealth_v2';
+const PIN_KEY = 'betty_pin_hash_v2';
 const todayStr = () => new Date().toISOString().slice(0,10);
 const monthStr = () => todayStr().slice(0,7);
 const fmt = n => Math.round(Number(n)||0).toLocaleString('ko-KR') + '원';
 
+// Verified actual market prices (KR 2026-12-01 close, US 2026-11-30 close)
 const defaultLeaders = [
-  { name: '삼성전자', market: 'KR', price: '54,000원', chg: '0.0%' },
-  { name: 'SK하이닉스', market: 'KR', price: '168,000원', chg: '0.0%' },
-  { name: '엔비디아', market: 'US', price: '$138.25', chg: '+0.0%' },
-  { name: '테슬라', market: 'US', price: '$345.16', chg: '+0.0%' },
-  { name: '애플', market: 'US', price: '$237.33', chg: '+0.0%' },
-  { name: 'QQQ', market: 'US', price: '$509.74', chg: '+0.0%' }
+  { name: '엔비디아', sym: 'NVDA', cur: 'USD', priceNum: 152.55, chg: '+1.37%' },
+  { name: '테슬라', sym: 'TSLA', cur: 'USD', priceNum: 413.73, chg: '+3.43%' },
+  { name: 'QQQ', sym: 'QQQ', cur: 'USD', priceNum: 658.15, chg: '+1.10%' },
+  { name: '마이크로소프트', sym: 'MSFT', cur: 'USD', priceNum: 487.20, chg: '-1.15%' },
+  { name: '아이온큐', sym: 'IONQ', cur: 'USD', priceNum: 26.26, chg: '+5.17%' },
+  { name: '덱스콤', sym: 'DXCM', cur: 'USD', priceNum: 82.51, chg: '-3.10%' },
+  { name: '삼성전자', sym: '005930', cur: 'KRW', priceNum: 193200, chg: '+0.78%' },
+  { name: 'SK하이닉스', sym: '000660', cur: 'KRW', priceNum: 1260000, chg: '+1.86%' }
 ];
 
 let state = loadState();
-let livePrices = { usdKrw: null, coins: {} };
+let livePrices = { usdKrw: 1396, coins: {} };
+
+// PIN SYSTEM
+let pinBuffer = '';
+let pinMode = localStorage.getItem(PIN_KEY) ? 'unlock' : 'setup1';
+let pinFirst = '';
+
+async function sha256(str) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2,'0')).join('');
+}
+function initLockUI() {
+  const title = document.getElementById('lockTitle');
+  const sub = document.getElementById('lockSub');
+  if (pinMode === 'setup1') { title.textContent = '새 앱 비밀번호 설정'; sub.textContent = '사용할 4자리 숫자를 눌러주세요'; }
+  else if (pinMode === 'setup2') { title.textContent = '비밀번호 한 번 더 확인'; sub.textContent = '방금 입력한 4자리를 다시 눌러주세요'; }
+  else { title.textContent = '베티 머니북 잠금'; sub.textContent = '4자리 비밀번호를 입력해 주세요'; }
+  updateDots();
+}
+function updateDots() {
+  document.querySelectorAll('#pinDots .pin-dot').forEach((d, i) => d.classList.toggle('filled', i < pinBuffer.length));
+}
+async function pressPin(n) {
+  if (pinBuffer.length >= 4) return;
+  pinBuffer += n;
+  updateDots();
+  if (pinBuffer.length === 4) {
+    const code = pinBuffer;
+    pinBuffer = '';
+    setTimeout(async () => {
+      if (pinMode === 'setup1') {
+        pinFirst = code; pinMode = 'setup2'; initLockUI();
+      } else if (pinMode === 'setup2') {
+        if (code === pinFirst) {
+          localStorage.setItem(PIN_KEY, await sha256(code));
+          document.getElementById('lockScreen').classList.add('hidden');
+          toast('비밀번호가 설정됐어요 🔒');
+        } else {
+          pinMode = 'setup1'; pinFirst = ''; initLockUI();
+          toast('비밀번호가 달라서 다시 입력해 주세요');
+        }
+      } else {
+        const h = await sha256(code);
+        if (h === localStorage.getItem(PIN_KEY)) {
+          document.getElementById('lockScreen').classList.add('hidden');
+        } else {
+          updateDots();
+          toast('비밀번호가 맞지 않아요');
+        }
+      }
+    }, 120);
+  }
+}
+function backPin() { pinBuffer = pinBuffer.slice(0,-1); updateDots(); }
+function clearPin() { pinBuffer = ''; updateDots(); }
+function lockApp() {
+  pinMode = 'unlock'; pinBuffer = ''; initLockUI();
+  document.getElementById('lockScreen').classList.remove('hidden');
+}
+function resetPinFlow() {
+  closeModal('settingsModal');
+  pinMode = 'setup1'; pinBuffer = ''; pinFirst = ''; initLockUI();
+  document.getElementById('lockScreen').classList.remove('hidden');
+}
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(KEY);
-    if (raw) return JSON.parse(raw);
+    const raw = localStorage.getItem(KEY) || localStorage.getItem('betty_wealth_v1');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (!parsed.leaders || !parsed.leaders[0]?.priceNum) parsed.leaders = defaultLeaders;
+      return parsed;
+    }
   } catch(e) {}
-  return {
-    txs: [],
-    dateTxs: [],
-    savings: [],
-    retire: { amount: 0, type: '회사 적립 (DB/DC)', note: '' },
-    stocks: [],
-    coins: [],
-    notes: [],
-    lotto: [],
-    biz: [],
-    leaders: defaultLeaders
-  };
+  return { txs:[], dateTxs:[], savings:[], retire:{amount:0,type:'회사 적립 (DB/DC)',note:''}, stocks:[], coins:[], notes:[], lotto:[], biz:[], leaders: defaultLeaders };
 }
 function saveState() {
   localStorage.setItem(KEY, JSON.stringify(state));
@@ -622,10 +762,12 @@ function saveState() {
 }
 function toast(msg) {
   const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
+  el.textContent = msg; el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), 2200);
 }
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+function openSettings() { openModal('settingsModal'); }
 
 function goTab(id, btn) {
   document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
@@ -642,6 +784,23 @@ function switchSub(group, id, btn) {
   btn.classList.add('active');
 }
 
+function loadMyTossPreset() {
+  const preset = [
+    { id: 1001, name: "엔비디아", cat: "ai", market: "해외", qty: 11.126406, val: 2263908, pnl: 116487, pct: 5.4 },
+    { id: 1002, name: "QQQ", cat: "etf", market: "해외", qty: 0.510858, val: 450892, pnl: 131657, pct: 41.2 },
+    { id: 1003, name: "PLUS 미국S&P500성장주", cat: "etf", market: "국내", qty: 17, val: 213945, pnl: -582, pct: -0.2 },
+    { id: 1004, name: "테슬라", cat: "growth", market: "해외", qty: 0.280884, val: 154990, pnl: 74967, pct: 93.6 },
+    { id: 1005, name: "KIWOOM 글로벌AI반도체", cat: "ai", market: "국내", qty: 2, val: 48950, pnl: 18040, pct: 58.3 },
+    { id: 1006, name: "마이크로소프트", cat: "ai", market: "해외", qty: 0.036352, val: 23681, pnl: 3064, pct: 14.8 },
+    { id: 1007, name: "아이온큐", cat: "growth", market: "해외", qty: 0.666733, val: 23569, pnl: -5208, pct: -18.0 },
+    { id: 1008, name: "덱스콤", cat: "growth", market: "해외", qty: 0.160192, val: 17723, pnl: -2339, pct: -11.6 },
+    { id: 1009, name: "ESR켄달스퀘어리츠", cat: "etc", market: "국내", qty: 1, val: 2570, pnl: -1720, pct: -40.0 }
+  ];
+  state.stocks = preset;
+  saveState();
+  toast('토스증권 9종목 세팅 완료! 📊');
+}
+
 async function refreshMarkets() {
   document.getElementById('marketUpdated').textContent = '갱신 중...';
   try {
@@ -649,50 +808,24 @@ async function refreshMarkets() {
       fetch('https://open.er-api.com/v6/latest/USD').then(r => r.json()),
       fetch('https://api.upbit.com/v1/ticker?markets=KRW-BTC,KRW-ETH,KRW-XRP,KRW-SOL').then(r => r.json())
     ]);
-    if (fxRes.status === 'fulfilled' && fxRes.value?.rates?.KRW) {
-      livePrices.usdKrw = fxRes.value.rates.KRW;
-    }
+    if (fxRes.status === 'fulfilled' && fxRes.value?.rates?.KRW) livePrices.usdKrw = fxRes.value.rates.KRW;
     if (upbitRes.status === 'fulfilled' && Array.isArray(upbitRes.value)) {
-      upbitRes.value.forEach(c => {
-        livePrices.coins[c.market] = {
-          price: c.trade_price,
-          rate: (c.signed_change_rate * 100).toFixed(2)
-        };
-      });
+      upbitRes.value.forEach(c => { livePrices.coins[c.market] = { price: c.trade_price, rate: (c.signed_change_rate * 100).toFixed(2) }; });
     }
     document.getElementById('marketUpdated').textContent = new Date().toLocaleTimeString('ko-KR', {hour:'2-digit', minute:'2-digit'}) + ' 기준';
-  } catch(e) {
-    document.getElementById('marketUpdated').textContent = '오프라인/확인필요';
-  }
-  renderMarkets();
-  renderCoins();
-  renderHero();
+  } catch(e) { document.getElementById('marketUpdated').textContent = '오프라인'; }
+  renderMarkets(); renderCoins(); renderHero();
 }
 
 function renderMarkets() {
   const grid = document.getElementById('liveMarketGrid');
-  const items = [];
-  if (livePrices.usdKrw) {
-    items.push({ name: '💵 원/달러 환율', badge: 'USD/KRW', price: Math.round(livePrices.usdKrw).toLocaleString('ko-KR')+'원', chg: '실시간 기준환율', cls: '' });
-  } else {
-    items.push({ name: '💵 원/달러 환율', badge: 'USD/KRW', price: '불러오는 중', chg: '-', cls: '' });
-  }
-  const coinMeta = [
-    ['KRW-BTC','🪙 비트코인','BTC'],
-    ['KRW-ETH','💎 이더리움','ETH'],
-    ['KRW-XRP','🌊 리플','XRP'],
-    ['KRW-SOL','☀️ 솔라나','SOL']
-  ];
-  coinMeta.forEach(([m, label, sym]) => {
+  const fx = livePrices.usdKrw;
+  const items = [{ name: '💵 원/달러 환율', badge: 'USD/KRW', price: fx ? Math.round(fx).toLocaleString('ko-KR')+'원' : '확인중', chg: '실시간 기준환율', cls: '' }];
+  [['KRW-BTC','🪙 비트코인','BTC'],['KRW-ETH','💎 이더리움','ETH'],['KRW-XRP','🌊 리플','XRP'],['KRW-SOL','☀️ 솔라나','SOL']].forEach(([m, label, sym]) => {
     const d = livePrices.coins[m];
     if (d) {
       const r = Number(d.rate);
-      items.push({
-        name: label, badge: sym,
-        price: Number(d.price).toLocaleString('ko-KR')+'원',
-        chg: (r >= 0 ? '+' : '') + r + '%',
-        cls: r >= 0 ? 'up' : 'down'
-      });
+      items.push({ name: label, badge: sym, price: Number(d.price).toLocaleString('ko-KR')+'원', chg: (r>=0?'+':'')+r+'%', cls: r>=0?'up':'down' });
     }
   });
   grid.innerHTML = items.map(it => `
@@ -703,386 +836,253 @@ function renderMarkets() {
     </div>
   `).join('');
 
-  document.getElementById('leaderGrid').innerHTML = (state.leaders || defaultLeaders).map(l => `
-    <div class="ticker-box">
-      <div class="ticker-name"><span>${l.name}</span><span>${l.market}</span></div>
-      <div class="ticker-price">${l.price}</div>
-      <div class="ticker-chg ${String(l.chg).startsWith('-')?'down':'up'}">${l.chg}</div>
-    </div>
-  `).join('');
+  document.getElementById('leaderGrid').innerHTML = (state.leaders || defaultLeaders).map(l => {
+    const isUsd = l.cur === 'USD';
+    const krw = isUsd && fx ? Math.round(l.priceNum * fx).toLocaleString('ko-KR')+'원' : '';
+    const mainPrice = isUsd ? '$'+Number(l.priceNum).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}) : Number(l.priceNum).toLocaleString('ko-KR')+'원';
+    return `
+      <div class="ticker-box">
+        <div class="ticker-name"><span>${l.name}</span><span>${l.sym}</span></div>
+        <div class="ticker-price">${mainPrice}</div>
+        ${krw ? `<div class="ticker-sub">≈ ${krw}</div>` : ''}
+        <div class="ticker-chg ${String(l.chg).startsWith('-')?'down':'up'}">${l.chg}</div>
+      </div>
+    `;
+  }).join('');
 }
 
-function quickLotto() {
-  state.lotto.unshift({ id: Date.now(), date: todayStr(), kind: '로또 6/45', spent: 2000, won: 0 });
-  saveState();
-  toast('오늘 복권 2,000원 기록 완료! 🍀');
-}
+function quickLotto() { state.lotto.unshift({ id: Date.now(), date: todayStr(), kind: '로또 6/45', spent: 2000, won: 0 }); saveState(); toast('오늘 2,000원 체크 완료! 🍀'); }
+function delItem(arr, id) { state[arr] = state[arr].filter(x => x.id !== id); saveState(); }
 
 function addTx() {
-  const amt = Number(document.getElementById('txAmt').value);
-  if (!amt) return toast('금액을 입력해 주세요');
-  state.txs.unshift({
-    id: Date.now(), date: todayStr(),
-    type: document.getElementById('txType').value,
-    card: document.getElementById('txCard').value,
-    cat: document.getElementById('txCat').value,
-    amt, memo: document.getElementById('txMemo').value.trim() || '내역'
-  });
-  document.getElementById('txAmt').value = '';
-  document.getElementById('txMemo').value = '';
-  saveState();
-  toast('가계부에 저장했어요');
+  const amt = Number(document.getElementById('txAmt').value); if (!amt) return toast('금액을 입력하세요');
+  state.txs.unshift({ id: Date.now(), date: todayStr(), type: document.getElementById('txType').value, card: document.getElementById('txCard').value, cat: document.getElementById('txCat').value, amt, memo: document.getElementById('txMemo').value.trim() || '내역' });
+  document.getElementById('txAmt').value = ''; document.getElementById('txMemo').value = '';
+  closeModal('modalTx'); saveState(); toast('가계부에 기록했어요');
 }
-function delItem(arrName, id) {
-  state[arrName] = state[arrName].filter(x => x.id !== id);
-  saveState();
-}
-
 function addDateTx() {
-  const amt = Number(document.getElementById('dtAmt').value);
-  if (!amt) return toast('금액을 입력해 주세요');
-  state.dateTxs.unshift({
-    id: Date.now(), date: todayStr(),
-    type: document.getElementById('dtType').value,
-    amt, memo: document.getElementById('dtMemo').value.trim() || '데이트통장'
-  });
-  document.getElementById('dtAmt').value = '';
-  document.getElementById('dtMemo').value = '';
-  saveState();
-  toast('데이트통장 기록 완료');
+  const amt = Number(document.getElementById('dtAmt').value); if (!amt) return toast('금액을 입력하세요');
+  state.dateTxs.unshift({ id: Date.now(), date: todayStr(), type: document.getElementById('dtType').value, amt, memo: document.getElementById('dtMemo').value.trim() || '데이트통장' });
+  document.getElementById('dtAmt').value = ''; document.getElementById('dtMemo').value = '';
+  closeModal('modalDate'); saveState(); toast('데이트통장 기록 완료');
 }
-
 function addSaving() {
-  const name = document.getElementById('svName').value.trim();
-  const cur = Number(document.getElementById('svCur').value)||0;
-  const goal = Number(document.getElementById('svGoal').value)||0;
-  if (!name) return toast('적금 이름을 입력해 주세요');
-  state.savings.unshift({ id: Date.now(), name, cur, goal, meta: document.getElementById('svMeta').value.trim() });
+  const name = document.getElementById('svName').value.trim(); if (!name) return toast('적금명을 입력하세요');
+  state.savings.unshift({ id: Date.now(), name, cur: Number(document.getElementById('svCur').value)||0, goal: Number(document.getElementById('svGoal').value)||0, meta: document.getElementById('svMeta').value.trim() });
   ['svName','svCur','svGoal','svMeta'].forEach(i => document.getElementById(i).value='');
-  saveState();
-  toast('적금 노트에 저장했어요');
+  closeModal('modalSaving'); saveState(); toast('적금 저장 완료');
 }
-
 function saveRetire() {
-  state.retire = {
-    amount: Number(document.getElementById('retAmt').value)||0,
-    type: document.getElementById('retType').value,
-    note: document.getElementById('retNote').value.trim()
-  };
-  saveState();
-  toast('퇴직금 현황을 저장했어요');
+  state.retire = { amount: Number(document.getElementById('retAmt').value)||0, type: document.getElementById('retType').value, note: document.getElementById('retNote').value.trim() };
+  closeModal('modalRetire'); saveState(); toast('퇴직금 저장 완료');
 }
-
 function addStock() {
-  const name = document.getElementById('stName').value.trim();
-  const val = Number(document.getElementById('stVal').value)||0;
-  if (!name) return toast('종목명을 입력해 주세요');
-  state.stocks.unshift({
-    id: Date.now(), name,
-    market: document.getElementById('stMarket').value,
-    qty: Number(document.getElementById('stQty').value)||0,
-    val, pnl: Number(document.getElementById('stPnl').value)||0,
-    pct: Number(document.getElementById('stPct').value)||0
-  });
+  const name = document.getElementById('stName').value.trim(); if (!name) return toast('종목명을 입력하세요');
+  state.stocks.unshift({ id: Date.now(), name, cat: document.getElementById('stCat').value, market: document.getElementById('stMarket').value, qty: Number(document.getElementById('stQty').value)||0, val: Number(document.getElementById('stVal').value)||0, pnl: Number(document.getElementById('stPnl').value)||0, pct: Number(document.getElementById('stPct').value)||0 });
   ['stName','stQty','stVal','stPnl','stPct'].forEach(i => document.getElementById(i).value='');
-  saveState();
-  toast('주식 종목을 저장했어요');
+  closeModal('modalStock'); saveState(); toast('주식 저장 완료');
 }
-
 function addCoin() {
   const sym = document.getElementById('cnSym').value;
   const label = document.getElementById('cnSym').selectedOptions[0].text;
-  const qty = Number(document.getElementById('cnQty').value)||0;
-  const cost = Number(document.getElementById('cnCost').value)||0;
-  if (!qty) return toast('수량을 입력해 주세요');
-  state.coins.unshift({ id: Date.now(), sym, label, qty, cost });
-  document.getElementById('cnQty').value = '';
-  document.getElementById('cnCost').value = '';
-  saveState();
-  toast('코인을 저장했어요');
+  const qty = Number(document.getElementById('cnQty').value)||0; if (!qty) return toast('수량을 입력하세요');
+  state.coins.unshift({ id: Date.now(), sym, label, qty, cost: Number(document.getElementById('cnCost').value)||0 });
+  document.getElementById('cnQty').value = ''; document.getElementById('cnCost').value = '';
+  closeModal('modalCoin'); saveState(); toast('코인 저장 완료');
 }
-
 function addNote() {
-  const title = document.getElementById('ntTitle').value.trim();
-  const body = document.getElementById('ntBody').value.trim();
+  const title = document.getElementById('ntTitle').value.trim(), body = document.getElementById('ntBody').value.trim();
   if (!title || !body) return toast('제목과 내용을 적어주세요');
   state.notes.unshift({ id: Date.now(), date: todayStr(), tag: document.getElementById('ntTag').value, title, body });
-  document.getElementById('ntTitle').value = '';
-  document.getElementById('ntBody').value = '';
-  saveState();
-  toast('투자노트 저장 완료');
+  document.getElementById('ntTitle').value = ''; document.getElementById('ntBody').value = '';
+  closeModal('modalNote'); saveState(); toast('투자노트 저장 완료');
 }
-
 function addLotto() {
-  const spent = Number(document.getElementById('ltSpent').value)||0;
-  const won = Number(document.getElementById('ltWon').value)||0;
-  const date = document.getElementById('ltDate').value || todayStr();
-  state.lotto.unshift({ id: Date.now(), date, kind: document.getElementById('ltKind').value, spent, won });
+  state.lotto.unshift({ id: Date.now(), date: document.getElementById('ltDate').value || todayStr(), kind: document.getElementById('ltKind').value, spent: Number(document.getElementById('ltSpent').value)||0, won: Number(document.getElementById('ltWon').value)||0 });
   document.getElementById('ltWon').value = '0';
-  saveState();
-  toast('복권 현황을 기록했어요');
+  closeModal('modalLotto'); saveState(); toast('복권 기록 완료');
 }
-
 function addBiz() {
-  const amt = Number(document.getElementById('bzAmt').value)||0;
-  if (!amt) return toast('금액을 입력해 주세요');
-  state.biz.unshift({
-    id: Date.now(),
-    chan: document.getElementById('bzChan').value,
-    amt,
-    date: document.getElementById('bzDate').value || todayStr(),
-    note: document.getElementById('bzNote').value.trim() || '실적'
-  });
-  document.getElementById('bzAmt').value = '';
-  document.getElementById('bzNote').value = '';
-  saveState();
-  toast('비즈니스 실적 추가 완료');
+  const amt = Number(document.getElementById('bzAmt').value)||0; if (!amt) return toast('금액을 입력하세요');
+  state.biz.unshift({ id: Date.now(), chan: document.getElementById('bzChan').value, amt, date: document.getElementById('bzDate').value || todayStr(), note: document.getElementById('bzNote').value.trim() || '실적' });
+  document.getElementById('bzAmt').value = ''; document.getElementById('bzNote').value = '';
+  closeModal('modalBiz'); saveState(); toast('비즈니스 실적 추가');
 }
 
 function renderHero() {
   const stockSum = state.stocks.reduce((a,s) => a + (Number(s.val)||0), 0);
-  const coinSum = state.coins.reduce((a,c) => {
-    const live = livePrices.coins[c.sym]?.price;
-    return a + (live ? live * c.qty : (Number(c.cost)||0));
-  }, 0);
+  const coinSum = state.coins.reduce((a,c) => { const l = livePrices.coins[c.sym]?.price; return a + (l ? l*c.qty : (Number(c.cost)||0)); }, 0);
+  const inv = stockSum + coinSum;
   const saveSum = state.savings.reduce((a,s) => a + (Number(s.cur)||0), 0) + (Number(state.retire?.amount)||0);
   const dateSum = state.dateTxs.reduce((a,d) => a + (d.type==='in' ? d.amt : -d.amt), 0);
+  const tot = inv + saveSum + Math.max(0, dateSum);
   const bizMonth = state.biz.filter(b => b.date.startsWith(monthStr())).reduce((a,b) => a + b.amt, 0);
 
-  document.getElementById('heroTotal').textContent = fmt(stockSum + coinSum + saveSum + dateSum);
-  document.getElementById('heroInvest').textContent = fmt(stockSum + coinSum);
+  document.getElementById('heroTotal').textContent = fmt(tot);
+  document.getElementById('heroInvest').textContent = fmt(inv);
   document.getElementById('heroSave').textContent = fmt(saveSum);
   document.getElementById('heroBiz').textContent = fmt(bizMonth);
 
+  const p1 = tot ? Math.round(inv/tot*100) : 0, p2 = tot ? Math.round(saveSum/tot*100) : 0, p3 = Math.max(0, 100-p1-p2);
+  document.getElementById('heroBar').innerHTML = tot
+    ? `<div style="width:${p1}%;background:#60a5fa;"></div><div style="width:${p2}%;background:#34d399;"></div><div style="width:${p3}%;background:#c084fc;"></div>`
+    : `<div style="width:100%;background:rgba(255,255,255,0.18);"></div>`;
+
   const todayLotto = state.lotto.filter(l => l.date === todayStr());
-  document.getElementById('homeLottoStatus').textContent = todayLotto.length
-    ? `오늘 ${fmt(todayLotto.reduce((a,x)=>a+x.spent,0))} 기록 완료!`
-    : '아직 오늘 2,000원 기록이 없어요';
+  document.getElementById('homeLottoStatus').textContent = todayLotto.length ? `오늘 ${fmt(todayLotto.reduce((a,x)=>a+x.spent,0))} 기록 완료!` : '아직 오늘 2,000원 기록이 없어요';
+}
+
+function renderPortfolio() {
+  const tot = state.stocks.reduce((a,s)=>a+s.val, 0);
+  const groups = [
+    { key:'etf', name:'미국 지수 ETF (QQQ · S&P500)', target:40, color:'#2563eb' },
+    { key:'ai', name:'AI · 빅테크 (엔비디아 · MSFT · AI반도체)', target:40, color:'#7c3aed' },
+    { key:'growth', name:'위성 성장주 (테슬라 · 아이온큐 · 덱스콤)', target:20, color:'#059669' },
+    { key:'etc', name:'기타 · 리츠', target:0, color:'#64748b' }
+  ];
+  const sums = { etf:0, ai:0, growth:0, etc:0 };
+  state.stocks.forEach(s => {
+    let c = s.cat;
+    if (!c) {
+      if (/QQQ|S&P/i.test(s.name)) c = 'etf';
+      else if (/엔비디아|마이크로소프트|AI반도체/i.test(s.name)) c = 'ai';
+      else if (/테슬라|아이온큐|덱스콤/i.test(s.name)) c = 'growth';
+      else c = 'etc';
+    }
+    sums[c] = (sums[c]||0) + s.val;
+  });
+  document.getElementById('portfolioBars').innerHTML = groups.map(g => {
+    const pct = tot ? Math.round(sums[g.key]/tot*1000)/10 : 0;
+    return `
+      <div class="pf-row">
+        <div class="pf-head">
+          <span>${g.name}</span>
+          <span>현재 ${pct}% <span class="card-sub">/ 목표 ${g.target}%</span></span>
+        </div>
+        <div class="pf-track"><div class="pf-fill" style="width:${Math.min(100,pct)}%; background:${g.color};"></div></div>
+      </div>
+    `;
+  }).join('');
 }
 
 function renderLedger() {
   const m = monthStr();
-  const mOut = state.txs.filter(t => t.date.startsWith(m) && t.type==='out').reduce((a,t)=>a+t.amt,0);
-  const mIn = state.txs.filter(t => t.date.startsWith(m) && t.type==='in').reduce((a,t)=>a+t.amt,0);
-  document.getElementById('monthOut').textContent = fmt(mOut);
-  document.getElementById('monthIn').textContent = fmt(mIn);
+  document.getElementById('monthOut').textContent = fmt(state.txs.filter(t=>t.date.startsWith(m)&&t.type==='out').reduce((a,t)=>a+t.amt,0));
+  document.getElementById('monthIn').textContent = fmt(state.txs.filter(t=>t.date.startsWith(m)&&t.type==='in').reduce((a,t)=>a+t.amt,0));
   document.getElementById('txCount').textContent = state.txs.length + '건';
   document.getElementById('txList').innerHTML = state.txs.length ? state.txs.map(t => `
-    <div class="row">
-      <div class="row-main">
-        <div class="row-title">${t.memo}</div>
-        <div class="row-meta">${t.date} · ${t.card} · ${t.cat}</div>
-      </div>
-      <div class="row-right">
-        <div class="row-amt ${t.type==='out'?'up':'down'}">${t.type==='out'?'-':'+'}${fmt(t.amt)}</div>
-      </div>
-      <button class="del-btn" onclick="delItem('txs',${t.id})">✕</button>
-    </div>
-  `).join('') : '<div class="empty">아직 기록된 가계부 내역이 없어요.</div>';
+    <div class="row"><div class="row-main"><div class="row-title">${t.memo}</div><div class="row-meta">${t.date} · ${t.card} · ${t.cat}</div></div><div class="row-amt ${t.type==='out'?'up':'down'}">${t.type==='out'?'-':'+'}${fmt(t.amt)}</div><button class="del-btn" onclick="delItem('txs',${t.id})">✕</button></div>
+  `).join('') : '<div class="empty">아직 기록이 없어요. 위 버튼으로 5초 만에 기록해 보세요.</div>';
 
-  const dtBal = state.dateTxs.reduce((a,d) => a + (d.type==='in'?d.amt:-d.amt), 0);
-  document.getElementById('dateBalance').textContent = fmt(dtBal);
+  document.getElementById('dateBalance').textContent = fmt(state.dateTxs.reduce((a,d)=>a+(d.type==='in'?d.amt:-d.amt),0));
   document.getElementById('dateList').innerHTML = state.dateTxs.length ? state.dateTxs.map(d => `
-    <div class="row">
-      <div class="row-main"><div class="row-title">${d.memo}</div><div class="row-meta">${d.date}</div></div>
-      <div class="row-amt ${d.type==='out'?'up':'down'}">${d.type==='out'?'-':'+'}${fmt(d.amt)}</div>
-      <button class="del-btn" onclick="delItem('dateTxs',${d.id})">✕</button>
-    </div>
-  `).join('') : '<div class="empty">데이트통장 첫 입금을 적어보세요!</div>';
+    <div class="row"><div class="row-main"><div class="row-title">${d.memo}</div><div class="row-meta">${d.date}</div></div><div class="row-amt ${d.type==='out'?'up':'down'}">${d.type==='out'?'-':'+'}${fmt(d.amt)}</div><button class="del-btn" onclick="delItem('dateTxs',${d.id})">✕</button></div>
+  `).join('') : '<div class="empty">데이트통장 첫 내역을 적어보세요.</div>';
 
-  const svTot = state.savings.reduce((a,s)=>a+s.cur,0);
-  document.getElementById('savingTotal').textContent = '총 ' + fmt(svTot);
+  document.getElementById('savingTotal').textContent = '총 ' + fmt(state.savings.reduce((a,s)=>a+s.cur,0));
   document.getElementById('savingList').innerHTML = state.savings.length ? state.savings.map(s => {
-    const pct = s.goal ? Math.min(100, Math.round(s.cur / s.goal * 100)) : 0;
-    return `
-      <div class="row" style="flex-direction:column; align-items:stretch;">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <div><strong>${s.name}</strong> <span class="card-sub">${s.meta||''}</span></div>
-          <button class="del-btn" onclick="delItem('savings',${s.id})">✕</button>
-        </div>
-        <div style="display:flex; justify-content:space-between; font-size:12px; margin-top:4px;">
-          <span>${fmt(s.cur)} / ${fmt(s.goal)}</span><strong>${pct}%</strong>
-        </div>
-        <div class="progress-wrap"><div class="progress-bar" style="width:${pct}%"></div></div>
-      </div>
-    `;
-  }).join('') : '<div class="empty">적금 계좌를 추가해 두면 만기까지 진행률을 보여드려요.</div>';
+    const pct = s.goal ? Math.min(100, Math.round(s.cur/s.goal*100)) : 0;
+    return `<div class="row" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;"><div><strong>${s.name}</strong> <span class="card-sub">${s.meta||''}</span></div><button class="del-btn" onclick="delItem('savings',${s.id})">✕</button></div><div style="display:flex;justify-content:space-between;font-size:12px;margin-top:4px;"><span>${fmt(s.cur)} / ${fmt(s.goal)}</span><strong>${pct}%</strong></div><div class="progress-wrap"><div class="progress-bar" style="width:${pct}%;background:#059669;"></div></div></div>`;
+  }).join('') : '<div class="empty">적금 계좌를 추가해 보세요.</div>';
 
-  document.getElementById('retAmt').value = state.retire?.amount || '';
-  document.getElementById('retType').value = state.retire?.type || '회사 적립 (DB/DC)';
-  document.getElementById('retNote').value = state.retire?.note || '';
+  document.getElementById('retDisplay').textContent = fmt(state.retire?.amount||0);
+  document.getElementById('retSummary').textContent = state.retire?.type + (state.retire?.note ? ' · '+state.retire.note : '');
+  document.getElementById('retAmt').value = state.retire?.amount||'';
+  document.getElementById('retType').value = state.retire?.type||'회사 적립 (DB/DC)';
+  document.getElementById('retNote').value = state.retire?.note||'';
 }
 
 function renderStocks() {
-  const tot = state.stocks.reduce((a,s)=>a+s.val,0);
-  const pnl = state.stocks.reduce((a,s)=>a+s.pnl,0);
+  const tot = state.stocks.reduce((a,s)=>a+s.val,0), pnl = state.stocks.reduce((a,s)=>a+s.pnl,0);
   document.getElementById('stockTotal').textContent = fmt(tot);
-  const pEl = document.getElementById('stockProfit');
-  pEl.textContent = (pnl>=0?'+':'') + fmt(pnl);
-  pEl.className = pnl>=0 ? 'up' : 'down';
+  const pEl = document.getElementById('stockProfit'); pEl.textContent = (pnl>=0?'+':'')+fmt(pnl); pEl.className = pnl>=0?'up':'down';
   document.getElementById('stockCount').textContent = state.stocks.length + '종목';
-  document.getElementById('stockList').innerHTML = state.stocks.length ? state.stocks.map(s => `
-    <div class="row">
-      <div class="row-main">
-        <div class="row-title">${s.name} <span class="tag">${s.market}</span></div>
-        <div class="row-meta">${s.qty}주</div>
-      </div>
-      <div class="row-right">
-        <div class="row-amt">${fmt(s.val)}</div>
-        <div class="row-meta ${s.pnl>=0?'up':'down'}">${s.pnl>=0?'+':''}${fmt(s.pnl)} (${s.pct}%)</div>
-      </div>
-      <button class="del-btn" onclick="delItem('stocks',${s.id})">✕</button>
-    </div>
-  `).join('') : '<div class="empty">보유 주식을 추가하거나 ⚙️ 백업 → JSON 불러오기로 토스증권 9종목을 바로 넣을 수 있어요.</div>';
+  document.getElementById('stockList').innerHTML = state.stocks.length ? state.stocks.map(s => {
+    const w = tot ? (s.val/tot*100).toFixed(1) : '0.0';
+    return `<div class="row"><div class="row-main"><div class="row-title">${s.name} <span class="tag tag-blue">${w}%</span></div><div class="row-meta">${s.market} · ${s.qty}주</div></div><div class="row-right"><div class="row-amt">${fmt(s.val)}</div><div class="row-meta ${s.pnl>=0?'up':'down'}">${s.pnl>=0?'+':''}${fmt(s.pnl)} (${s.pct}%)</div></div><button class="del-btn" onclick="delItem('stocks',${s.id})">✕</button></div>`;
+  }).join('') : '<div class="empty">"토스 9종목 불러오기" 버튼을 누르면 바로 채워져요!</div>';
 }
 
 function renderCoins() {
   let tot = 0, costSum = 0;
   const html = state.coins.map(c => {
-    const live = livePrices.coins[c.sym]?.price;
-    const val = live ? live * c.qty : c.cost;
-    const pnl = val - c.cost;
-    const pct = c.cost ? (pnl / c.cost * 100).toFixed(1) : '0.0';
+    const l = livePrices.coins[c.sym]?.price;
+    const val = l ? l*c.qty : c.cost, pnl = val - c.cost, pct = c.cost ? (pnl/c.cost*100).toFixed(1) : '0.0';
     tot += val; costSum += c.cost;
-    return `
-      <div class="row">
-        <div class="row-main">
-          <div class="row-title">${c.label}</div>
-          <div class="row-meta">${c.qty}개 · 매수 ${fmt(c.cost)}</div>
-        </div>
-        <div class="row-right">
-          <div class="row-amt">${fmt(val)}</div>
-          <div class="row-meta ${pnl>=0?'up':'down'}">${pnl>=0?'+':''}${fmt(pnl)} (${pct}%)</div>
-        </div>
-        <button class="del-btn" onclick="delItem('coins',${c.id})">✕</button>
-      </div>
-    `;
+    return `<div class="row"><div class="row-main"><div class="row-title">${c.label}</div><div class="row-meta">${c.qty}개 · 원금 ${fmt(c.cost)}</div></div><div class="row-right"><div class="row-amt">${fmt(val)}</div><div class="row-meta ${pnl>=0?'up':'down'}">${pnl>=0?'+':''}${fmt(pnl)} (${pct}%)</div></div><button class="del-btn" onclick="delItem('coins',${c.id})">✕</button></div>`;
   }).join('');
   document.getElementById('coinTotal').textContent = fmt(tot);
-  const cp = tot - costSum;
-  const cpEl = document.getElementById('coinProfit');
-  cpEl.textContent = (cp>=0?'+':'') + fmt(cp);
-  cpEl.className = cp>=0 ? 'up' : 'down';
-  document.getElementById('coinList').innerHTML = html || '<div class="empty">보유 코인을 입력하면 업비트 시세로 자동 계산해 드려요.</div>';
+  const cp = tot - costSum, cpEl = document.getElementById('coinProfit'); cpEl.textContent = (cp>=0?'+':'')+fmt(cp); cpEl.className = cp>=0?'up':'down';
+  document.getElementById('coinList').innerHTML = html || '<div class="empty">보유 코인을 추가하면 실시간 시세로 계산해 드려요.</div>';
 }
 
 function renderNotes() {
   document.getElementById('noteList').innerHTML = state.notes.length ? state.notes.map(n => `
-    <div class="row" style="flex-direction:column; align-items:stretch;">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <div><span class="tag tag-blue">${n.tag}</span> <strong>${n.title}</strong></div>
-        <button class="del-btn" onclick="delItem('notes',${n.id})">✕</button>
-      </div>
-      <div style="font-size:12px; color:#334155; margin-top:6px; white-space:pre-wrap;">${n.body}</div>
-      <div class="row-meta">${n.date}</div>
-    </div>
-  `).join('') : '<div class="empty">첫 투자 원칙이나 매수 이유를 남겨보세요.</div>';
+    <div class="row" style="flex-direction:column;align-items:stretch;"><div style="display:flex;justify-content:space-between;"><div><span class="tag tag-blue">${n.tag}</span> <strong>${n.title}</strong></div><button class="del-btn" onclick="delItem('notes',${n.id})">✕</button></div><div style="font-size:12px;color:#334155;margin-top:6px;white-space:pre-wrap;">${n.body}</div><div class="row-meta">${n.date}</div></div>
+  `).join('') : '<div class="empty">투자 원칙이나 매수 이유를 기록해 보세요.</div>';
 }
 
 function renderLotto() {
-  const spent = state.lotto.reduce((a,l)=>a+l.spent,0);
-  const won = state.lotto.reduce((a,l)=>a+l.won,0);
-  const net = won - spent;
-  document.getElementById('lottoNet').textContent = '순수익 ' + (net>=0?'+':'') + fmt(net);
+  const spent = state.lotto.reduce((a,l)=>a+l.spent,0), won = state.lotto.reduce((a,l)=>a+l.won,0), net = won-spent;
+  document.getElementById('lottoNet').textContent = '순수익 '+(net>=0?'+':'')+fmt(net);
   document.getElementById('lottoSpent').textContent = fmt(spent);
   document.getElementById('lottoWon').textContent = fmt(won);
-  document.getElementById('lottoDays').textContent = state.lotto.length + '회';
+  document.getElementById('lottoDays').textContent = state.lotto.length+'회';
   document.getElementById('lottoList').innerHTML = state.lotto.length ? state.lotto.map(l => `
-    <div class="row">
-      <div class="row-main"><div class="row-title">${l.kind}</div><div class="row-meta">${l.date} · 구매 ${fmt(l.spent)}</div></div>
-      <div class="row-amt ${l.won>0?'up':''}">${l.won>0 ? '+'+fmt(l.won) : '낙첨'}</div>
-      <button class="del-btn" onclick="delItem('lotto',${l.id})">✕</button>
-    </div>
+    <div class="row"><div class="row-main"><div class="row-title">${l.kind}</div><div class="row-meta">${l.date} · 구매 ${fmt(l.spent)}</div></div><div class="row-amt ${l.won>0?'up':''}">${l.won>0?'+'+fmt(l.won):'낙첨'}</div><button class="del-btn" onclick="delItem('lotto',${l.id})">✕</button></div>
   `).join('') : '<div class="empty">매일 2,000원 복권 기록을 시작해 보세요!</div>';
 }
 
 function renderBiz() {
-  const m = monthStr();
-  const chanNames = { pm:'🥤 피엠피트라인', coupang:'🛒 쿠팡파트너스', adsense:'🌐 애드센스', adpost:'🟢 애드포스트' };
+  const m = monthStr(), names = { pm:'🥤 피엠피트라인', coupang:'🛒 쿠팡파트너스', adsense:'🌐 애드센스', adpost:'🟢 애드포스트' };
   const sums = { pm:0, coupang:0, adsense:0, adpost:0 };
-  state.biz.filter(b=>b.date.startsWith(m)).forEach(b => { sums[b.chan] = (sums[b.chan]||0) + b.amt; });
-  document.getElementById('bizMonthTotal').textContent = fmt(sums.pm + sums.coupang + sums.adsense + sums.adpost);
+  state.biz.filter(b=>b.date.startsWith(m)).forEach(b => sums[b.chan]=(sums[b.chan]||0)+b.amt);
+  document.getElementById('bizMonthTotal').textContent = fmt(sums.pm+sums.coupang+sums.adsense+sums.adpost);
   document.getElementById('bizPmSum').textContent = fmt(sums.pm);
   document.getElementById('bizCoupangSum').textContent = fmt(sums.coupang);
   document.getElementById('bizAdsenseSum').textContent = fmt(sums.adsense);
   document.getElementById('bizAdpostSum').textContent = fmt(sums.adpost);
   document.getElementById('bizList').innerHTML = state.biz.length ? state.biz.map(b => `
-    <div class="row">
-      <div class="row-main"><div class="row-title">${chanNames[b.chan]} · ${b.note}</div><div class="row-meta">${b.date}</div></div>
-      <div class="row-amt down">+${fmt(b.amt)}</div>
-      <button class="del-btn" onclick="delItem('biz',${b.id})">✕</button>
-    </div>
-  `).join('') : '<div class="empty">피엠·쿠파스·애드센스·애드포스트 수익을 기록해 보세요.</div>';
+    <div class="row"><div class="row-main"><div class="row-title">${names[b.chan]} · ${b.note}</div><div class="row-meta">${b.date}</div></div><div class="row-amt down">+${fmt(b.amt)}</div><button class="del-btn" onclick="delItem('biz',${b.id})">✕</button></div>
+  `).join('') : '<div class="empty">비즈니스 수익을 기록해 보세요.</div>';
 }
 
-function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
-function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
 function exportData() {
   const str = JSON.stringify(state, null, 2);
-  navigator.clipboard?.writeText(str).then(()=>toast('JSON을 클립보드에 복사했어요!')).catch(()=>{});
-  const blob = new Blob([str], {type:'application/json'});
+  navigator.clipboard?.writeText(str).then(()=>toast('JSON 복사 완료!')).catch(()=>{});
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = `betty-moneybook-${todayStr()}.json`;
-  a.click();
+  a.href = URL.createObjectURL(new Blob([str], {type:'application/json'}));
+  a.download = `betty-moneybook-${todayStr()}.json`; a.click();
 }
 function importData() {
   try {
-    const incoming = JSON.parse(document.getElementById('importBox').value);
-    ['txs','dateTxs','savings','stocks','coins','notes','lotto','biz'].forEach(k => {
-      if (Array.isArray(incoming[k])) state[k] = [...incoming[k], ...state[k]];
-    });
-    if (incoming.retire) state.retire = incoming.retire;
-    if (Array.isArray(incoming.leaders)) state.leaders = incoming.leaders;
+    const inc = JSON.parse(document.getElementById('importBox').value);
+    ['txs','dateTxs','savings','stocks','coins','notes','lotto','biz'].forEach(k => { if(Array.isArray(inc[k])) state[k]=[...inc[k],...state[k]]; });
+    if(inc.retire) state.retire = inc.retire;
     document.getElementById('importBox').value = '';
-    saveState(); closeSettings();
-    toast('데이터를 성공적으로 불러왔어요!');
-  } catch(e) { toast('JSON 형식을 확인해 주세요'); }
+    saveState(); closeModal('settingsModal'); toast('불러오기 완료!');
+  } catch(e) { toast('JSON 형식을 확인하세요'); }
 }
 function resetAll() {
   if (!confirm('모든 기록을 초기화할까요?')) return;
-  localStorage.removeItem(KEY);
-  state = loadState();
-  renderAll(); closeSettings();
-  toast('초기화 완료');
+  localStorage.removeItem(KEY); state = loadState(); renderAll(); closeModal('settingsModal'); toast('초기화 완료');
 }
-
 function openLeaderModal() {
-  const list = document.getElementById('leaderEditList');
-  list.innerHTML = (state.leaders || defaultLeaders).map((l, idx) => `
-    <div class="row" style="gap:6px;">
-      <strong style="width:76px; font-size:12px;">${l.name}</strong>
-      <input id="ldP_${idx}" value="${l.price}" style="padding:6px 8px; font-size:12px;" />
-      <input id="ldC_${idx}" value="${l.chg}" style="width:76px; padding:6px 8px; font-size:12px;" />
-    </div>
+  document.getElementById('leaderEditList').innerHTML = (state.leaders||defaultLeaders).map((l,i) => `
+    <div class="row" style="gap:6px;"><strong style="width:82px;font-size:12px;">${l.name}</strong><input id="ldP_${i}" type="number" step="any" value="${l.priceNum}" style="padding:6px 8px;font-size:12px;" /><input id="ldC_${i}" value="${l.chg}" style="width:70px;padding:6px 8px;font-size:12px;" /></div>
   `).join('');
-  document.getElementById('leaderModal').classList.add('open');
+  openModal('leaderModal');
 }
-function closeLeaderModal() { document.getElementById('leaderModal').classList.remove('open'); }
 function saveLeaders() {
-  state.leaders = (state.leaders || defaultLeaders).map((l, idx) => ({
-    ...l,
-    price: document.getElementById('ldP_'+idx).value,
-    chg: document.getElementById('ldC_'+idx).value
-  }));
-  saveState(); closeLeaderModal();
-  toast('대장주 시세를 저장했어요');
+  state.leaders = (state.leaders||defaultLeaders).map((l,i) => ({ ...l, priceNum: Number(document.getElementById('ldP_'+i).value)||l.priceNum, chg: document.getElementById('ldC_'+i).value }));
+  saveState(); closeModal('leaderModal'); toast('시세 저장 완료');
 }
 
-function renderAll() {
-  renderHero();
-  renderMarkets();
-  renderLedger();
-  renderStocks();
-  renderCoins();
-  renderNotes();
-  renderLotto();
-  renderBiz();
-}
-
-document.getElementById('todayLabel').textContent = todayStr() + ' · 올인원 대시보드';
+function renderAll() { renderHero(); renderMarkets(); renderPortfolio(); renderLedger(); renderStocks(); renderCoins(); renderNotes(); renderLotto(); renderBiz(); }
+document.getElementById('todayLabel').textContent = todayStr() + ' · 올인원 자산관리';
 document.getElementById('ltDate').value = todayStr();
 document.getElementById('bzDate').value = todayStr();
+initLockUI();
 renderAll();
 refreshMarkets();
 </script>
