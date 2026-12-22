@@ -1,0 +1,1571 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="2027 루틴">
+<meta name="theme-color" content="#132220">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>2027 마스터 루틴</title>
+<style>
+:root {
+  --ground: #F6F7F9;
+  --card: #FFFFFF;
+  --fill: #F1F3F5;
+  --text: #111214;
+  --quiet: #5F656E;
+  --faint: #8C929C;
+  --key: #111214;
+  --on-key: #FFFFFF;
+  --green: #14805A;
+  --green-soft: #E6F4EE;
+  --amber: #B26B00;
+  --amber-soft: #FDF3E1;
+  --red: #C62828;
+  --red-soft: #FCECEC;
+  --blue: #1D63B8;
+  --violet: #6D48C7;
+  --teal: #0F766E;
+  --rose: #C2416C;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #101114;
+    --card: #1B1D22;
+    --fill: rgba(255,255,255,.08);
+    --text: #F4F5F7;
+    --quiet: #B2B7C2;
+    --faint: #7E8490;
+    --key: #F4F5F7;
+    --on-key: #111214;
+    --green: #4ADE80;
+    --green-soft: rgba(74,222,128,.14);
+    --amber: #FBBF24;
+    --amber-soft: rgba(251,191,36,.14);
+    --red: #F87171;
+    --red-soft: rgba(248,113,113,.14);
+    --blue: #60A5FA;
+    --violet: #A78BFA;
+    --teal: #2DD4BF;
+    --rose: #FB7185;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+.glyph {
+  width: 20px;
+  height: 20px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@media (min-width: 780px) {
+  .wrap { padding: 24px 28px 0; gap: 18px; }
+  .two-col { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; align-items: start; }
+}
+.two-col { display: flex; flex-direction: column; gap: 14px; }
+@media (min-width: 780px) {
+  .two-col { display: grid; }
+}
+
+/* Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 4px 2px 0;
+}
+.app-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.app-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.date-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--card);
+  border-radius: 999px;
+  padding: 4px;
+}
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.icon-btn:active { transform: scale(.94); background: var(--fill); }
+.date-label {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 0 6px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Hero Card with User Vision Photo */
+.hero {
+  background: linear-gradient(180deg, rgba(12,14,16,.52) 0%, rgba(12,14,16,.68) 65%, rgba(12,14,16,.84) 100%), url(hero_cafe.jpg) center 22% / cover;
+  border-radius: 22px;
+  padding: 20px;
+  color: #FFFFFF;
+  overflow: hidden;
+  min-height: 228px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* Vision Market Push Card */
+.vision-card {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  min-height: 122px;
+  background: linear-gradient(95deg, rgba(10,14,12,.88) 0%, rgba(10,14,12,.68) 58%, rgba(10,14,12,.34) 100%), url(vision_market.jpg) center 28% / cover;
+  color: #FFFFFF;
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.vision-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(255,255,255,.78);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.vision-quote {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.38;
+  letter-spacing: -0.015em;
+  max-width: 78%;
+  text-wrap: balance;
+}
+.vision-next {
+  font-size: 12px;
+  color: rgba(255,255,255,.82);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.alarm-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-top: 8px;
+}
+.alarm-tile {
+  background: var(--fill);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+.alarm-tile b {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+}
+.alarm-tile span {
+  display: block;
+  font-size: 12px;
+  color: var(--quiet);
+  margin-top: 2px;
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.hero-kicker {
+  font-size: 13px;
+  color: rgba(255,255,255,.78);
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-pct {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin: 0;
+}
+.hero-pct span {
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(255,255,255,.74);
+  margin-left: 3px;
+}
+.hero-side {
+  text-align: right;
+}
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,.15);
+  color: #FFFFFF;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+.hero-count {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: rgba(255,255,255,.76);
+}
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.22);
+  overflow: hidden;
+  margin: 16px 0 14px;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: #FFFFFF;
+  transition: width 240ms ease-out;
+}
+.goal-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+.goal-chip {
+  background: rgba(255,255,255,.13);
+  border-radius: 12px;
+  padding: 9px 10px;
+  min-width: 0;
+}
+.goal-chip b {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.goal-chip small {
+  display: block;
+  font-size: 11px;
+  color: rgba(255,255,255,.72);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Main Tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  background: var(--card);
+  padding: 5px;
+  border-radius: 14px;
+}
+.tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+  white-space: nowrap;
+}
+.tab-btn:active { transform: scale(.96); }
+.tab-btn.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+/* Cards */
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.card-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.card-meta {
+  font-size: 12px;
+  color: var(--quiet);
+}
+
+/* Filter chips */
+.chip-strip {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+  min-width: 0;
+  scrollbar-width: none;
+}
+.chip-strip::-webkit-scrollbar { display: none; }
+.f-chip {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 0 13px;
+  min-height: 36px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 120ms ease-out, background 120ms ease-out;
+}
+.f-chip:active { transform: scale(.96); }
+.f-chip.active {
+  background: var(--key);
+  color: var(--on-key);
+  font-weight: 600;
+}
+
+/* Routine List */
+.r-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.r-item {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  color: var(--text);
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 6px;
+  min-height: 62px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: background 120ms ease-out, transform 120ms ease-out, opacity 160ms ease-out;
+}
+.r-item:active { background: var(--fill); transform: scale(.99); }
+.r-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1.5px solid var(--faint);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: transparent;
+  transition: background 150ms ease-out, border-color 150ms ease-out, color 150ms ease-out;
+}
+.r-item.done .r-check {
+  background: var(--key);
+  border-color: var(--key);
+  color: var(--on-key);
+}
+.r-item.done .r-name {
+  color: var(--quiet);
+  text-decoration: line-through;
+}
+.r-item.done .r-purpose {
+  color: var(--faint);
+}
+.r-body {
+  flex: 1;
+  min-width: 0;
+}
+.r-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.r-time {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+  letter-spacing: -0.01em;
+}
+.cat-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.r-name {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-top: 2px;
+}
+.r-purpose {
+  font-size: 12px;
+  color: var(--quiet);
+  line-height: 1.4;
+  margin-top: 3px;
+}
+.r-goal-tag {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--quiet);
+  background: var(--fill);
+  padding: 3px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Purpose/Daily Feedback Form */
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.input, .textarea {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 11px 12px;
+  min-height: 44px;
+  width: 100%;
+  outline: none;
+}
+.input:focus, .textarea:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.textarea {
+  min-height: 82px;
+  resize: vertical;
+  line-height: 1.45;
+}
+.mood-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.mood-btn {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 120ms ease-out, background 120ms ease-out, color 120ms ease-out;
+}
+.mood-btn:active { transform: scale(.96); }
+.mood-btn.active {
+  background: var(--key);
+  color: var(--on-key);
+}
+
+.notice-box {
+  border-radius: 12px;
+  padding: 12px 13px;
+  font-size: 13px;
+  line-height: 1.5;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  margin-top: 12px;
+}
+.notice-green { background: var(--green-soft); color: var(--green); }
+.notice-amber { background: var(--amber-soft); color: var(--amber); }
+.notice-red { background: var(--red-soft); color: var(--red); }
+
+/* Purpose Pill Banner */
+.purpose-strip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--card);
+  border-radius: 16px;
+  padding: 13px 16px;
+}
+.purpose-strip img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+.purpose-strip b { font-size: 14px; display: block; }
+.purpose-strip span { font-size: 12px; color: var(--quiet); display: block; margin-top: 2px; }
+
+/* Visualization Tab */
+.timeline-bar {
+  display: flex;
+  height: 36px;
+  border-radius: 10px;
+  overflow: hidden;
+  gap: 2px;
+  margin: 10px 0 8px;
+}
+.tl-seg {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
+  min-width: 8px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.tl-axis {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  color: var(--quiet);
+  margin-bottom: 14px;
+}
+.legend-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+  padding: 8px 10px;
+  background: var(--fill);
+  border-radius: 10px;
+}
+.legend-left {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.legend-hrs { font-weight: 700; font-size: 13px; white-space: nowrap; }
+
+.week-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  align-items: end;
+  height: 140px;
+  padding-top: 16px;
+}
+.wk-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+}
+.wk-val { font-size: 11px; color: var(--quiet); font-weight: 600; }
+.wk-track {
+  width: 100%;
+  max-width: 30px;
+  height: 92px;
+  background: var(--fill);
+  border-radius: 8px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.wk-fill {
+  width: 100%;
+  background: var(--key);
+  border-radius: 8px;
+  transition: height 220ms ease-out;
+}
+.wk-fill.today { background: var(--teal); }
+.wk-day { font-size: 12px; color: var(--quiet); font-weight: 500; }
+.wk-day.today { color: var(--text); font-weight: 700; }
+
+/* Quarter Roadmap */
+.q-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+@media (min-width: 780px) {
+  .q-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+}
+.q-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.q-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--quiet);
+}
+.q-badge.now {
+  background: var(--key);
+  color: var(--on-key);
+}
+.q-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 0;
+}
+.q-row b { font-size: 12px; color: var(--quiet); font-weight: 600; }
+.q-row span { font-size: 14px; line-height: 1.45; }
+
+/* Feedback Log */
+.log-item {
+  padding: 13px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.log-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.log-date { font-size: 14px; font-weight: 700; }
+.log-stats {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--quiet);
+}
+.log-note {
+  font-size: 14px;
+  line-height: 1.48;
+  background: var(--fill);
+  padding: 10px 12px;
+  border-radius: 12px;
+  margin: 0;
+}
+
+.cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--key);
+  color: var(--on-key);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 48px;
+  border-radius: 14px;
+  margin-top: 12px;
+  transition: transform 120ms ease-out;
+}
+.cta-link:active { transform: scale(.98); }
+
+.secondary-btn {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.secondary-btn:active { transform: scale(.96); }
+
+.empty {
+  text-align: center;
+  color: var(--quiet);
+  font-size: 14px;
+  padding: 24px 10px;
+}
+
+.hidden { display: none !important; }
+.svg-chart { width: 100%; height: 150px; display: block; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="glyph-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="glyph-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+<symbol id="glyph-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+<symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+<symbol id="glyph-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+<symbol id="glyph-trending-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+</svg>
+
+<div class="wrap">
+  <!-- Header -->
+  <header class="topbar">
+    <div>
+      <h1 class="app-title">2027 마스터 루틴</h1>
+      <p class="app-sub">대사 · 근력 · 영어/독일어 · 1일 1인사이트</p>
+    </div>
+    <div class="date-nav" aria-label="날짜 이동">
+      <button class="icon-btn" id="prevDay" aria-label="이전 날짜">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+      </button>
+      <span class="date-label" id="dateLabel" title="오늘로 이동">오늘</span>
+      <button class="icon-btn" id="nextDay" aria-label="다음 날짜">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Summary Card (One Backdrop) -->
+  <section class="hero" aria-label="오늘 달성 요약">
+    <div class="hero-top">
+      <div>
+        <p class="hero-kicker">
+          <svg class="glyph" style="width:15px;height:15px" aria-hidden="true"><use href="#glyph-target"></use></svg>
+          <span id="heroDayFocus">화요일 · 독일어 집중</span>
+        </p>
+        <p class="hero-pct" id="heroPct">0<span>%</span></p>
+      </div>
+      <div class="hero-side">
+        <span class="hero-pill">
+          <svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-flame"></use></svg>
+          <span id="heroStreak">연속 0일</span>
+        </span>
+        <p class="hero-count" id="heroCount">0 / 12 완료</p>
+      </div>
+    </div>
+    <div class="bar-track"><div class="bar-fill" id="heroBar" style="width:0%"></div></div>
+    <div class="goal-row">
+      <div class="goal-chip"><b>월 -2kg</b><small>상반기 집중</small></div>
+      <div class="goal-chip"><b>근력·대사</b><small>새벽운동+PM</small></div>
+      <div class="goal-chip"><b>영·독 80분</b><small>버스+아이들과</small></div>
+      <div class="goal-chip"><b>수면 6시간</b><small>22:30 취침</small></div>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <nav class="tabs" role="tablist" aria-label="메뉴">
+    <button class="tab-btn active" data-tab="today" role="tab" aria-selected="true">오늘 체크</button>
+    <button class="tab-btn" data-tab="viz" role="tab" aria-selected="false">시각화</button>
+    <button class="tab-btn" data-tab="roadmap" role="tab" aria-selected="false">분기 목표</button>
+    <button class="tab-btn" data-tab="feedback" role="tab" aria-selected="false">피드백</button>
+  </nav>
+
+  <!-- TAB 1: TODAY -->
+  <main id="tab-today">
+    <div class="vision-card">
+      <span class="vision-kicker">
+        <svg class="glyph" style="width:13px;height:13px" aria-hidden="true"><use href="#glyph-bell"></use></svg>
+        <span id="pushTag">오늘의 푸쉬 한 마디</span>
+      </span>
+      <p class="vision-quote" id="pushQuote">기분 말고 약속으로 움직이는 사람이 2027년을 바꿉니다.</p>
+      <span class="vision-next" id="nextAlarmText">다음 알람 계산 중…</span>
+    </div>
+
+    <div class="two-col">
+      <!-- Routine Checklist -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">시간순 데일리 체크</h2>
+          <span class="card-meta" id="listMeta">12개 항목</span>
+        </div>
+        <div class="chip-strip" id="catFilters">
+          <button class="f-chip active" data-cat="all">전체</button>
+          <button class="f-chip" data-cat="health">운동·건강</button>
+          <button class="f-chip" data-cat="meal">식단·PM</button>
+          <button class="f-chip" data-cat="lang">언어·공부</button>
+          <button class="f-chip" data-cat="biz">사업·수면</button>
+        </div>
+        <div class="r-list" id="routineList"></div>
+      </section>
+
+      <!-- Daily Feedback Box -->
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">오늘의 기록 · 피드백</h2>
+          <span class="card-meta" id="saveStatus">자동 저장</span>
+        </div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="wtInput">공복 체중 (kg)</label>
+            <input class="input" id="wtInput" type="number" step="0.1" inputmode="decimal" placeholder="예: 62.4">
+          </div>
+          <div class="field">
+            <label for="slpInput">수면 시간 (시간)</label>
+            <input class="input" id="slpInput" type="number" step="0.5" inputmode="decimal" placeholder="목표: 6.0">
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <label>오늘 컨디션</label>
+          <div class="mood-row" id="moodRow">
+            <button type="button" class="mood-btn" data-mood="good">가뿐함</button>
+            <button type="button" class="mood-btn" data-mood="ok">보통</button>
+            <button type="button" class="mood-btn" data-mood="tired">지침</button>
+          </div>
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <label for="insInput">퇴근길 1일 1인사이트 한 줄</label>
+          <input class="input" id="insInput" type="text" placeholder="오늘 떠오른 리얼 보이스 키워드">
+        </div>
+
+        <div class="field" style="margin-top:12px">
+          <label for="noteInput">하루 회고 · 내일 다짐</label>
+          <textarea class="textarea" id="noteInput" placeholder="잘 된 점, 아쉽거나 조정할 점 1~2줄"></textarea>
+        </div>
+
+        <div id="autoCoach"></div>
+
+        <a class="cta-link" href="#" onclick="copySummary();return false;">
+          <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+          오늘 기록 복사하기 (피클에 붙여넣기)
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <!-- TAB 2: VISUALIZATION -->
+  <section id="tab-viz" class="hidden">
+    <div class="two-col">
+      <!-- 24h Visual Bar -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">하루 24시간 배분 시각화</h2>
+          <span class="card-meta">총 24시간</span>
+        </div>
+        <div class="timeline-bar" id="timelineBar" aria-label="하루 시간 배분 막대"></div>
+        <div class="tl-axis">
+          <span>22:30</span><span>04:30</span><span>07:50</span><span>12:00</span><span>18:05</span><span>22:30</span>
+        </div>
+        <div class="legend-grid" id="legendGrid"></div>
+      </div>
+
+      <!-- 7-Day Completion -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">최근 7일 달성률</h2>
+          <span class="card-meta" id="weekAvg">평균 0%</span>
+        </div>
+        <div class="week-chart" id="weekChart"></div>
+      </div>
+    </div>
+
+    <!-- Weight Goal & Chart -->
+    <div class="card" style="margin-top:14px">
+      <div class="card-head">
+        <h2 class="card-title">체중 추이 · 감량 목표</h2>
+        <span class="card-meta" id="wtSummary">기록을 입력하면 그래프가 그려져요</span>
+      </div>
+      <div class="field-grid" style="margin-bottom:12px">
+        <div class="field">
+          <label for="cfgStartWt">시작 체중 (kg)</label>
+          <input class="input" id="cfgStartWt" type="number" step="0.1" inputmode="decimal" placeholder="12/26 인바디 후 입력">
+        </div>
+        <div class="field">
+          <label for="cfgGoalWt">상반기 목표 체중 (kg)</label>
+          <input class="input" id="cfgGoalWt" type="number" step="0.1" inputmode="decimal" placeholder="시작 대비 -10~12kg">
+        </div>
+      </div>
+      <div id="wtChartWrap"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: ROADMAP -->
+  <section id="tab-roadmap" class="hidden">
+    <div class="purpose-strip" style="margin-bottom:14px">
+      
+      <div>
+        <b>PM 크레아틴 + 파워칵테일 촬영 팁</b>
+        <span>크레아틴은 단백질이 아닌 근력 에너지(ATP) 보충 성분이에요. 영상에선 “달걀 2개(단백질) + 파워칵테일·크레아틴(근력·대사 시너지)”로 말하면 신뢰감이 살아나요.</span>
+      </div>
+    </div>
+    <div class="q-grid" id="roadmapGrid"></div>
+  </section>
+
+  <!-- TAB 4: FEEDBACK HISTORY -->
+  <section id="tab-feedback" class="hidden">
+    <div class="card" style="margin-bottom:14px">
+      <div class="card-head">
+        <h2 class="card-title">매일 푸쉬 알람 스케줄</h2>
+        <span class="card-meta">피클 정각 알림</span>
+      </div>
+      <div class="alarm-grid">
+        <div class="alarm-tile"><b>04:50</b><span>새벽 운동 출발 푸쉬</span></div>
+        <div class="alarm-tile"><b>07:50</b><span>출근 버스 언어 전용</span></div>
+        <div class="alarm-tile"><b>18:05</b><span>퇴근 1일 1인사이트 + 저녁</span></div>
+        <div class="alarm-tile"><b>22:15</b><span>마감 · 22:30 취침 푸쉬</span></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <h2 class="card-title">데일리 피드백 히스토리</h2>
+        <span class="card-meta" id="logCount">0일 기록</span>
+      </div>
+      <div id="logList"></div>
+      <a class="cta-link" href="#" onclick="copySummary();return false;">
+        <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-trending-up"></use></svg>
+        최근 기록 요약 복사하기
+      </a>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const ROUTINE = [
+    { id: 'wake', time: '04:30~04:50', name: '기상 · 따뜻한 물 · 액티바이즈', cat: 'health', goal: '대사 시동', purpose: '찬 몸을 데우고 새벽 운동 에너지를 켜요.' },
+    { id: 'gym', time: '04:50~05:50', name: '새벽 운동 (근력 35분 + 유산소 20분)', cat: 'health', goal: '근력·감량', purpose: '하체·등 큰 근육을 먼저 써서 기초대사를 올려요.' },
+    { id: 'sns', time: '05:50~06:30', name: '샤워 · 핵심 할일/SNS 체크', cat: 'biz', goal: '하루 정렬', purpose: '새벽 루틴과 오늘 우선순위 3가지를 정리해요.' },
+    { id: 'pm', time: '06:30~07:00', name: 'PM 파워칵테일 + 크레아틴 + 뷰티 + 달걀 2개', cat: 'meal', goal: '단백질·ATP', purpose: '근손실을 막고 근력 시너지를 채워요. (물 충분히)' },
+    { id: 'film', time: '07:00~07:45', name: 'betty 아침 루틴 영상 촬영', cat: 'biz', goal: '콘텐츠', purpose: '40대 워킹맘 근력·대사 루틴을 자연스럽게 쌓아요.' },
+    { id: 'bus_am', time: '07:50~08:40', name: '출근 버스 50분 · 언어 전용', cat: 'lang', goal: '영·독 50분', purpose: '알림 끄고 월·수·금 영어 / 화·목 독일어에 몰입해요.' },
+    { id: 'coffee', time: '08:40', name: '따뜻한 아메리카노 (라떼 주 1~2회)', cat: 'meal', goal: '냉기 완화', purpose: '아이스 대신 따뜻한 잔으로 순환·당 관리를 지켜요.' },
+    { id: 'lunch', time: '12:00', name: '점심 일반식 (단백질 먼저 · 밥 2/3)', cat: 'meal', goal: '혈당 안정', purpose: '식사 순서만 바꿔도 오후 피로와 지방 축적이 줄어요.' },
+    { id: 'bus_pm', time: '18:05~18:55', name: '퇴근 버스 · 1일 1인사이트 녹음', cat: 'biz', goal: '파일럿', purpose: '하루의 리얼 보이스를 음성메모 2~3분으로 남겨요.' },
+    { id: 'dinner', time: '19:00~19:30', name: '가벼운 단백질 저녁 (아이들과 함께)', cat: 'meal', goal: '대사 보호', purpose: '굶지 말고 두부·달걀·닭가슴살+따뜻한 국으로 마무리해요.' },
+    { id: 'kids_study', time: '19:30~20:30', name: '아이들과 공부 · 언어 복습 30분', cat: 'lang', goal: '함께 성장', purpose: '아이들 숙제·독서를 챙기며 낮에 들은 문장을 말해요.' },
+    { id: 'sleep', time: '20:30~22:30', name: '사업 마감 30분 · 찜질 · 22:30 취침', cat: 'biz', goal: '수면 6시간', purpose: '22:30에 누워야 감량·기억력·회복 호르몬이 제대로 돌아요.' }
+  ];
+
+  const CAT_COLOR = {
+    health: 'var(--teal)',
+    meal: 'var(--amber)',
+    lang: 'var(--blue)',
+    biz: 'var(--violet)'
+  };
+
+  const TIMELINE = [
+    { label: '수면', hrs: 6.0, color: '#3B4252', short: '수면 6h' },
+    { label: '새벽운동', hrs: 1.0, color: '#0F766E', short: '운동' },
+    { label: 'PM·촬영', hrs: 1.9, color: '#D97706', short: 'PM·촬영' },
+    { label: '출근(언어)', hrs: 0.85, color: '#1D63B8', short: '영/독' },
+    { label: '근무·점심', hrs: 9.4, color: '#64748B', short: '근무 9.4h' },
+    { label: '퇴근(인사이트)', hrs: 0.85, color: '#6D48C7', short: '' },
+    { label: '저녁·아이들공부', hrs: 1.5, color: '#C2416C', short: '가족' },
+    { label: '사업마감·휴식', hrs: 2.5, color: '#475569', short: '마감' }
+  ];
+
+  const ROADMAP = [
+    {
+      q: 'Q1', period: '1~3월', title: '습관 고정 & 대사 깨우기',
+      goal: '월 -2kg (누적 -5~6kg)',
+      meal: '06:30 PM 파워칵테일+크레아틴+달걀 2개 · 19:00 단백질 저녁 고정 · 술 주 1회 이하',
+      move: '새벽 04:50 월·수·금 하체·등 머신 35분 + 걷기 20분 / 화·목 코어·스트레칭 + 유산소',
+      lang: '영어: 일상·업무 핵심 300문장 소리 내기 / 독일어: A1 발음·인사·기초 명사',
+      check: '12/26 신장 수치 확인 후 크레아틴 적응 · 22:30 취침 습관화'
+    },
+    {
+      q: 'Q2', period: '4~6월', title: '집중 감량 & 근력 증량',
+      goal: '월 -1.5~2kg (누적 -10~12kg)',
+      meal: '단백질 체중×1.2~1.5g 유지 · 탄수화물은 점심 중심 · 라떼 주 1회 보상',
+      move: '근력 분할(하체/등/어깨·팔) 점진적 증량 + 화·목 인터벌 유산소 35분',
+      lang: '영어: 1분 자기소개·릴스 대본 녹음 / 독일어: A1 문법·동사·짧은 문장 만들기',
+      check: '4월·6월 인바디 재측정(체지방↓ 골격근↑) · 1일 1인사이트 파일럿 결산'
+    },
+    {
+      q: 'Q3', period: '7~9월', title: '체지방 정밀 감량 & 실전 언어',
+      goal: '월 -1~1.5kg (허리둘레·체지방률 중심)',
+      meal: '수분 2L+ · 찬 음료 줄이기 · 모임 다음 날 따뜻한 국+걷기 리셋',
+      move: '근력 유지(슈퍼세트) + 저충격 유산소(수영·빠른 걷기·자전거)',
+      lang: '영어: 팟캐스트 무자막 도전 + 주 2회 짧은 일기 / 독일어: A1 완료 → A2 입문',
+      check: '여름 피로 누적 시 수면 30분 추가 · 혈액검사 재확인(갑상선·비타민D·철분)'
+    },
+    {
+      q: 'Q4', period: '10~12월', title: '유지·탄력 고정 & 언어 연결',
+      goal: '목표 체중 ±1kg 유지 (요요 제로)',
+      meal: '일반식 비율 소폭 상향 · 지속 가능한 평생 식단 + 연말 모임 전후 조절',
+      move: '근력 주 3회 고정 + 가동성·코어·유산소 주 2회',
+      lang: '영어: 일상·업무 5분 자연스럽게 말하기 / 독일어: 여행·웰니스 기초 소통',
+      check: '2027년 12월 최종 인바디·혈액검사·언어 레벨 결산'
+    }
+  ];
+
+  // Date helpers
+  function fmtDate(d) {
+    const y = d.getFullYear();
+    const m = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  }
+  function parseDate(s) {
+    const [y, m, d] = s.split('-').map(Number);
+    return new Date(y, m - 1, d);
+  }
+  function weekdayKo(d) {
+    return ['일', '월', '화', '수', '목', '금', '토'][d.getDay()];
+  }
+  function dayFocus(d) {
+    const wd = d.getDay();
+    if (wd === 1 || wd === 3 || wd === 5) return `${weekdayKo(d)}요일 · 영어 집중`;
+    if (wd === 2 || wd === 4) return `${weekdayKo(d)}요일 · 독일어 집중`;
+    return `${weekdayKo(d)}요일 · 복습 · 회복`;
+  }
+  function labelDate(s) {
+    const today = fmtDate(new Date());
+    if (s === today) return '오늘';
+    const d = parseDate(s);
+    return `${d.getMonth() + 1}/${d.getDate()}(${weekdayKo(d)})`;
+  }
+
+  let selectedDate = fmtDate(new Date());
+  let activeCat = 'all';
+  let activeTab = sessionStorage.getItem('mr_tab') || 'today';
+
+  // LocalStorage per-key helpers
+  const kChk = (dt, id) => `mr_chk_${dt}_${id}`;
+  const kWt = (dt) => `mr_wt_${dt}`;
+  const kSlp = (dt) => `mr_slp_${dt}`;
+  const kMood = (dt) => `mr_mood_${dt}`;
+  const kIns = (dt) => `mr_ins_${dt}`;
+  const kNote = (dt) => `mr_note_${dt}`;
+
+  function isChecked(dt, id) {
+    return localStorage.getItem(kChk(dt, id)) === '1';
+  }
+  function setChecked(dt, id, val) {
+    if (val) localStorage.setItem(kChk(dt, id), '1');
+    else localStorage.removeItem(kChk(dt, id));
+  }
+  function countDone(dt) {
+    let n = 0;
+    for (const r of ROUTINE) if (isChecked(dt, r.id)) n++;
+    return n;
+  }
+  function calcStreak(fromDateStr) {
+    let streak = 0;
+    let cur = parseDate(fromDateStr);
+    // If today has 0 checked, start checking yesterday so streak doesn't flash 0 mid-morning
+    if (countDone(fmtDate(cur)) === 0 && fromDateStr === fmtDate(new Date())) {
+      cur.setDate(cur.getDate() - 1);
+    }
+    for (let i = 0; i < 60; i++) {
+      const ds = fmtDate(cur);
+      if (countDone(ds) >= Math.ceil(ROUTINE.length * 0.5)) {
+        streak++;
+        cur.setDate(cur.getDate() - 1);
+      } else {
+        break;
+      }
+    }
+    return streak;
+  }
+
+  function renderHero() {
+    const d = parseDate(selectedDate);
+    document.getElementById('dateLabel').textContent = labelDate(selectedDate);
+    document.getElementById('heroDayFocus').textContent = dayFocus(d);
+    const done = countDone(selectedDate);
+    const total = ROUTINE.length;
+    const pct = Math.round((done / total) * 100);
+    document.getElementById('heroPct').innerHTML = `${pct}<span>%</span>`;
+    document.getElementById('heroCount').textContent = `${done} / ${total} 완료`;
+    document.getElementById('heroBar').style.width = `${pct}%`;
+    document.getElementById('heroStreak').textContent = `연속 ${calcStreak(selectedDate)}일`;
+  }
+
+  function renderRoutineList() {
+    const el = document.getElementById('routineList');
+    const items = activeCat === 'all' ? ROUTINE : ROUTINE.filter(r => r.cat === activeCat);
+    document.getElementById('listMeta').textContent = `${items.length}개 항목`;
+    el.innerHTML = '';
+    for (const r of items) {
+      const done = isChecked(selectedDate, r.id);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'r-item' + (done ? ' done' : '');
+      btn.innerHTML = `
+        <span class="r-check" aria-hidden="true">
+          <svg class="glyph" style="width:14px;height:14px"><use href="#glyph-check"></use></svg>
+        </span>
+        <div class="r-body">
+          <div class="r-top">
+            <span class="cat-dot" style="background:${CAT_COLOR[r.cat]}"></span>
+            <span class="r-time">${r.time}</span>
+          </div>
+          <div class="r-name">${r.name}</div>
+          <div class="r-purpose">${r.purpose}</div>
+        </div>
+        <span class="r-goal-tag">${r.goal}</span>
+      `;
+      btn.addEventListener('click', () => {
+        setChecked(selectedDate, r.id, !isChecked(selectedDate, r.id));
+        renderHero();
+        renderRoutineList();
+        renderAutoCoach();
+        if (activeTab === 'viz') renderViz();
+        if (activeTab === 'feedback') renderFeedbackLog();
+      });
+      el.appendChild(btn);
+    }
+  }
+
+  function renderFeedbackInputs() {
+    document.getElementById('wtInput').value = localStorage.getItem(kWt(selectedDate)) || '';
+    document.getElementById('slpInput').value = localStorage.getItem(kSlp(selectedDate)) || '';
+    document.getElementById('insInput').value = localStorage.getItem(kIns(selectedDate)) || '';
+    document.getElementById('noteInput').value = localStorage.getItem(kNote(selectedDate)) || '';
+    const mood = localStorage.getItem(kMood(selectedDate)) || '';
+    document.querySelectorAll('#moodRow .mood-btn').forEach(b => {
+      b.classList.toggle('active', b.dataset.mood === mood);
+    });
+    renderAutoCoach();
+  }
+
+  const PUSH_QUOTES = [
+    '기분 말고 약속으로 움직이는 사람이 2027년을 바꿉니다.',
+    '몸은 배신하지 않아요. 오늘 새벽 1시간이 내년 사진 속 라인을 만듭니다.',
+    '저녁을 굶지 마세요. 단단한 몸은 굶기 아니라 단백질과 근력에서 나옵니다.',
+    '버스 50분, 이어폰 끼면 공부 시간이 되고 멍때리면 그냥 지나갑니다.',
+    '오늘 남긴 리얼 보이스 2분이 내년 비즈니스 자산 365편이 됩니다.',
+    '밤 10시 30분에 눕는 용기가 내일 새벽 4시 30분의 나 를 살립니다.',
+    '완벽하지 않아도 체크 8개만 넘기면 승연님은 이미 이기고 있어요.'
+  ];
+  const ALARMS = [
+    { h: 4, m: 50, label: '새벽 운동 출발' },
+    { h: 7, m: 50, label: '출근 버스 언어 전용' },
+    { h: 18, m: 5, label: '퇴근 1일 1인사이트' },
+    { h: 22, m: 15, label: '취침 준비 마감' }
+  ];
+
+  function renderPushBanner() {
+    const qEl = document.getElementById('pushQuote');
+    const nEl = document.getElementById('nextAlarmText');
+    const dayIdx = Math.floor(new Date().getTime() / 86400000) % PUSH_QUOTES.length;
+    if (qEl) qEl.textContent = PUSH_QUOTES[dayIdx];
+    if (!nEl) return;
+    const now = new Date();
+    const curMin = now.getHours() * 60 + now.getMinutes();
+    let next = ALARMS.find(a => (a.h * 60 + a.m) > curMin);
+    let diffMin = 0;
+    if (next) {
+      diffMin = (next.h * 60 + next.m) - curMin;
+    } else {
+      next = ALARMS[0];
+      diffMin = (24 * 60 - curMin) + (next.h * 60 + next.m);
+    }
+    const hh = Math.floor(diffMin / 60);
+    const mm = diffMin % 60;
+    const tStr = `${String(next.h).padStart(2,'0')}:${String(next.m).padStart(2,'0')}`;
+    nEl.textContent = `다음 알람 ${tStr} (${next.label}) · ${hh > 0 ? hh + '시간 ' : ''}${mm}분 남음`;
+  }
+
+  function renderAutoCoach() {
+    const box = document.getElementById('autoCoach');
+    const slp = parseFloat(localStorage.getItem(kSlp(selectedDate)) || '');
+    const done = countDone(selectedDate);
+    const dinnerDone = isChecked(selectedDate, 'dinner');
+    const gymDone = isChecked(selectedDate, 'gym');
+    const busAmDone = isChecked(selectedDate, 'bus_am');
+    const msgs = [];
+
+    if (!isNaN(slp) && slp > 0) {
+      if (slp < 5.5) msgs.push({ cls: 'notice-red', text: `수면 ${slp}시간은 경고등! 오늘 밤 무조건 22:30 전에 불 끄세요. 잠이 빠져야 살도 빠집니다.` });
+      else if (slp >= 6) msgs.push({ cls: 'notice-green', text: `수면 ${slp}시간 완벽! 오늘 체지방 태우고 외국어 외우기 딱 좋은 컨디션이에요.` });
+      else msgs.push({ cls: 'notice-amber', text: `수면 ${slp}시간 — 딱 30분만 당겨요. 이 30분이 2kg 감량 속도를 가릅니다.` });
+    }
+    if (gymDone && !dinnerDone) {
+      msgs.push({ cls: 'notice-amber', text: '새벽 운동 클리어! 19:00 단백질 저녁 절대 거르지 마세요. 근육이 곧 대사 엔진입니다.' });
+    } else if (!gymDone && selectedDate === fmtDate(new Date()) && new Date().getHours() >= 6) {
+      msgs.push({ cls: 'notice-amber', text: '오늘 새벽 운동 체크가 아직 비어 있어요! 못 갔으면 퇴근 후 스쿼트·빠른 걷기 20분이라도 꼭 채워요.' });
+    }
+    if (!busAmDone && selectedDate === fmtDate(new Date()) && new Date().getHours() >= 9) {
+      msgs.push({ cls: 'notice-amber', text: '출근 버스 언어 체크 전이네요. 저녁 아이들과 공부 타임에 20분 복습으로 만회해요!' });
+    }
+    if (done === ROUTINE.length) {
+      msgs.push({ cls: 'notice-green', text: '12/12 완주!! 이 페이스 그대로 가면 상반기 라인 진짜 달라집니다.' });
+    } else if (done >= 8 && msgs.length === 0) {
+      msgs.push({ cls: 'notice-green', text: `${done}/${ROUTINE.length} 돌파! 남은 것만 톡톡 채우면 오늘도 승리예요.` });
+    }
+    if (msgs.length === 0) {
+      msgs.push({ cls: 'notice-green', text: '변명 대신 체크 하나부터! 지금 바로 하나만 눌러 보세요.' });
+    }
+    box.innerHTML = msgs.slice(0, 2).map(m => `
+      <div class="notice-box ${m.cls}">
+        <svg class="glyph" style="width:16px;height:16px;margin-top:2px" aria-hidden="true"><use href="#glyph-info"></use></svg>
+        <span>${m.text}</span>
+      </div>
+    `).join('');
+  }
+
+  let saveTimer = null;
+  function flashSaved() {
+    const el = document.getElementById('saveStatus');
+    el.textContent = '저장됨';
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => { el.textContent = '자동 저장'; }, 1400);
+  }
+
+  // Viz tab
+  function renderViz() {
+    const bar = document.getElementById('timelineBar');
+    const leg = document.getElementById('legendGrid');
+    const total = TIMELINE.reduce((a, b) => a + b.hrs, 0);
+    bar.innerHTML = TIMELINE.map(t => `<div class="tl-seg" style="width:${(t.hrs/total*100).toFixed(2)}%;background:${t.color}">${t.short}</div>`).join('');
+    leg.innerHTML = TIMELINE.map(t => `
+      <div class="legend-item">
+        <span class="legend-left"><span class="cat-dot" style="background:${t.color}"></span><span>${t.label}</span></span>
+        <span class="legend-hrs">${t.hrs}h</span>
+      </div>
+    `).join('');
+
+    // 7-day bar chart
+    const wk = document.getElementById('weekChart');
+    const todayStr = fmtDate(new Date());
+    let sum = 0;
+    const cols = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = parseDate(selectedDate);
+      d.setDate(d.getDate() - i);
+      const ds = fmtDate(d);
+      const pct = Math.round((countDone(ds) / ROUTINE.length) * 100);
+      sum += pct;
+      const isToday = ds === todayStr;
+      cols.push(`
+        <div class="wk-col">
+          <span class="wk-val">${pct}%</span>
+          <div class="wk-track"><div class="wk-fill ${isToday ? 'today' : ''}" style="height:${Math.max(pct, 4)}%"></div></div>
+          <span class="wk-day ${isToday ? 'today' : ''}">${weekdayKo(d)}</span>
+        </div>
+      `);
+    }
+    wk.innerHTML = cols.join('');
+    document.getElementById('weekAvg').textContent = `평균 ${Math.round(sum / 7)}%`;
+
+    // Weight config & SVG chart
+    document.getElementById('cfgStartWt').value = localStorage.getItem('mr_cfg_start_wt') || '';
+    document.getElementById('cfgGoalWt').value = localStorage.getItem('mr_cfg_goal_wt') || '';
+    renderWeightChart();
+  }
+
+  function renderWeightChart() {
+    const wrap = document.getElementById('wtChartWrap');
+    const pts = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith('mr_wt_')) {
+        const dt = k.slice(6);
+        const v = parseFloat(localStorage.getItem(k));
+        if (!isNaN(v) && v > 0) pts.push({ dt, v });
+      }
+    }
+    pts.sort((a, b) => a.dt.localeCompare(b.dt));
+    const goalWt = parseFloat(localStorage.getItem('mr_cfg_goal_wt') || '');
+    const startWt = parseFloat(localStorage.getItem('mr_cfg_start_wt') || '');
+    const sumEl = document.getElementById('wtSummary');
+
+    if (pts.length === 0) {
+      sumEl.textContent = '공복 체중을 입력하면 그래프가 그려져요';
+      wrap.innerHTML = '<div class="empty">아직 체중 기록이 없어요. 오늘 탭에서 공복 체중을 입력해 보세요.</div>';
+      return;
+    }
+    const latest = pts[pts.length - 1];
+    const diff = !isNaN(startWt) ? (latest.v - startWt).toFixed(1) : null;
+    sumEl.textContent = `최근 ${latest.v}kg` + (diff !== null ? ` (시작 대비 ${diff > 0 ? '+' : ''}${diff}kg)` : '');
+
+    if (pts.length === 1) {
+      wrap.innerHTML = `<div class="empty">첫 기록 ${latest.v}kg 저장 완료! 내일부터 추세선이 이어져요.</div>`;
+      return;
+    }
+
+    const vals = pts.map(p => p.v);
+    if (!isNaN(goalWt)) vals.push(goalWt);
+    const minV = Math.floor(Math.min(...vals) - 0.5);
+    const maxV = Math.ceil(Math.max(...vals) + 0.5);
+    const W = 500, H = 140, pad = 22;
+    const x = i => pad + (i / (pts.length - 1)) * (W - pad * 2);
+    const y = v => H - pad - ((v - minV) / Math.max(maxV - minV, 1)) * (H - pad * 2);
+
+    const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+    const goalLine = !isNaN(goalWt)
+      ? `<line x1="${pad}" y1="${y(goalWt).toFixed(1)}" x2="${W-pad}" y2="${y(goalWt).toFixed(1)}" stroke="var(--teal)" stroke-dasharray="4 4" stroke-width="1.5"/>
+         <text x="${W-pad}" y="${(y(goalWt)-5).toFixed(1)}" text-anchor="end" fill="var(--teal)" font-size="11">목표 ${goalWt}kg</text>`
+      : '';
+    const dots = pts.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="var(--key)"/>`).join('');
+    wrap.innerHTML = `
+      <svg class="svg-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+        ${goalLine}
+        <path d="${pathD}" fill="none" stroke="var(--key)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        ${dots}
+      </svg>
+    `;
+  }
+
+  function renderRoadmap() {
+    const grid = document.getElementById('roadmapGrid');
+    const curQ = 'Q' + (Math.floor(new Date().getMonth() / 3) + 1);
+    grid.innerHTML = ROADMAP.map(r => `
+      <article class="card">
+        <div class="q-head">
+          <h3 class="card-title">${r.q} (${r.period}) · ${r.title}</h3>
+          <span class="q-badge ${r.q === curQ ? 'now' : ''}">${r.q === curQ ? '이번 분기' : r.period}</span>
+        </div>
+        <div class="q-row"><b>감량 목표</b><span>${r.goal}</span></div>
+        <div class="q-row"><b>식사 · PM</b><span>${r.meal}</span></div>
+        <div class="q-row"><b>새벽 운동</b><span>${r.move}</span></div>
+        <div class="q-row"><b>영어 · 독일어</b><span>${r.lang}</span></div>
+        <div class="q-row"><b>핵심 체크</b><span>${r.check}</span></div>
+      </article>
+    `).join('');
+  }
+
+  function renderFeedbackLog() {
+    const dates = new Set();
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k) continue;
+      const m = k.match(/^mr_(?:chk|wt|slp|mood|ins|note)_(\d{4}-\d{2}-\d{2})/);
+      if (m) dates.add(m[1]);
+    }
+    const sorted = Array.from(dates).sort((a, b) => b.localeCompare(a));
+    document.getElementById('logCount').textContent = `${sorted.length}일 기록`;
+    const list = document.getElementById('logList');
+    if (sorted.length === 0) {
+      list.innerHTML = '<div class="empty">아직 기록된 날이 없어요. 오늘 탭에서 첫 체크를 눌러 보세요!</div>';
+      return;
+    }
+    const moodMap = { good: '가뿐함', ok: '보통', tired: '지침' };
+    list.innerHTML = sorted.map(dt => {
+      const d = parseDate(dt);
+      const done = countDone(dt);
+      const pct = Math.round((done / ROUTINE.length) * 100);
+      const wt = localStorage.getItem(kWt(dt));
+      const slp = localStorage.getItem(kSlp(dt));
+      const mood = localStorage.getItem(kMood(dt));
+      const ins = localStorage.getItem(kIns(dt));
+      const note = localStorage.getItem(kNote(dt));
+      const chips = [];
+      if (wt) chips.push(`체중 ${wt}kg`);
+      if (slp) chips.push(`수면 ${slp}h`);
+      if (mood && moodMap[mood]) chips.push(`컨디션 ${moodMap[mood]}`);
+      if (ins) chips.push(`인사이트: ${ins}`);
+      return `
+        <div class="log-item">
+          <div class="log-top">
+            <span class="log-date">${dt} (${weekdayKo(d)})</span>
+            <span class="q-badge ${pct >= 80 ? 'now' : ''}">${pct}% (${done}/${ROUTINE.length})</span>
+          </div>
+          ${chips.length ? `<div class="log-stats">${chips.map(c => `<span>${c}</span>`).join('')}</div>` : ''}
+          ${note ? `<p class="log-note">${note.replace(/</g,'&lt;')}</p>` : ''}
+        </div>
+      `;
+    }).join('');
+  }
+
+  function switchTab(name) {
+    activeTab = name;
+    sessionStorage.setItem('mr_tab', name);
+    document.querySelectorAll('.tab-btn').forEach(b => {
+      const on = b.dataset.tab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    ['today', 'viz', 'roadmap', 'feedback'].forEach(t => {
+      document.getElementById('tab-' + t).classList.toggle('hidden', t !== name);
+    });
+    if (name === 'viz') renderViz();
+    if (name === 'roadmap') renderRoadmap();
+    if (name === 'feedback') renderFeedbackLog();
+  }
+
+  // Event bindings
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.addEventListener('click', () => switchTab(b.dataset.tab));
+  });
+  document.querySelectorAll('#catFilters .f-chip').forEach(b => {
+    b.addEventListener('click', () => {
+      activeCat = b.dataset.cat;
+      document.querySelectorAll('#catFilters .f-chip').forEach(x => x.classList.toggle('active', x === b));
+      renderRoutineList();
+    });
+  });
+  document.getElementById('prevDay').addEventListener('click', () => {
+    const d = parseDate(selectedDate);
+    d.setDate(d.getDate() - 1);
+    selectedDate = fmtDate(d);
+    renderAll();
+  });
+  document.getElementById('nextDay').addEventListener('click', () => {
+    const d = parseDate(selectedDate);
+    d.setDate(d.getDate() + 1);
+    selectedDate = fmtDate(d);
+    renderAll();
+  });
+  document.getElementById('dateLabel').addEventListener('click', () => {
+    selectedDate = fmtDate(new Date());
+    renderAll();
+  });
+
+  // Auto-save inputs (only on user input, never on load)
+  document.getElementById('wtInput').addEventListener('input', e => {
+    const v = e.target.value.trim();
+    if (v) localStorage.setItem(kWt(selectedDate), v);
+    else localStorage.removeItem(kWt(selectedDate));
+    flashSaved();
+    if (activeTab === 'viz') renderWeightChart();
+  });
+  document.getElementById('slpInput').addEventListener('input', e => {
+    const v = e.target.value.trim();
+    if (v) localStorage.setItem(kSlp(selectedDate), v);
+    else localStorage.removeItem(kSlp(selectedDate));
+    flashSaved();
+    renderAutoCoach();
+  });
+  document.getElementById('insInput').addEventListener('input', e => {
+    const v = e.target.value.trim();
+    if (v) localStorage.setItem(kIns(selectedDate), v);
+    else localStorage.removeItem(kIns(selectedDate));
+    flashSaved();
+  });
+  document.getElementById('noteInput').addEventListener('input', e => {
+    const v = e.target.value;
+    if (v.trim()) localStorage.setItem(kNote(selectedDate), v);
+    else localStorage.removeItem(kNote(selectedDate));
+    flashSaved();
+  });
+  document.querySelectorAll('#moodRow .mood-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      const m = b.dataset.mood;
+      const prev = localStorage.getItem(kMood(selectedDate));
+      if (prev === m) localStorage.removeItem(kMood(selectedDate));
+      else localStorage.setItem(kMood(selectedDate), m);
+      renderFeedbackInputs();
+      flashSaved();
+    });
+  });
+
+  document.getElementById('cfgStartWt').addEventListener('input', e => {
+    const v = e.target.value.trim();
+    if (v) localStorage.setItem('mr_cfg_start_wt', v);
+    else localStorage.removeItem('mr_cfg_start_wt');
+    renderWeightChart();
+  });
+  document.getElementById('cfgGoalWt').addEventListener('input', e => {
+    const v = e.target.value.trim();
+    if (v) localStorage.setItem('mr_cfg_goal_wt', v);
+    else localStorage.removeItem('mr_cfg_goal_wt');
+    renderWeightChart();
+  });
+
+  function renderAll() {
+    renderHero();
+    renderPushBanner();
+    renderRoutineList();
+    renderFeedbackInputs();
+    if (activeTab === 'viz') renderViz();
+    if (activeTab === 'roadmap') renderRoadmap();
+    if (activeTab === 'feedback') renderFeedbackLog();
+  }
+
+  renderAll();
+  switchTab(activeTab);
+  setInterval(renderPushBanner, 60000);
+
+  window.copySummary = function() {
+    const done = countDone(selectedDate);
+    const pct = Math.round((done / ROUTINE.length) * 100);
+    const wt = localStorage.getItem(kWt(selectedDate)) || "-";
+    const slp = localStorage.getItem(kSlp(selectedDate)) || "-";
+    const moodMap = { good: "가뿐함", ok: "보통", tired: "지침" };
+    const mood = moodMap[localStorage.getItem(kMood(selectedDate))] || "-";
+    const ins = localStorage.getItem(kIns(selectedDate)) || "-";
+    const note = localStorage.getItem(kNote(selectedDate)) || "-";
+    const txt = `[2027 마스터 루틴 ${selectedDate}]\n완료: ${done}/${ROUTINE.length} (${pct}%)\n체중: ${wt}kg / 수면: ${slp}h / 컨디션: ${mood}\n1일1인사이트: ${ins}\n회고: ${note}`;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => flashSaved());
+    }
+    const el = document.getElementById("saveStatus");
+    if (el) el.textContent = "요약 복사됨!";
+  };
+})();
+</script>
+</body>
+</html>
