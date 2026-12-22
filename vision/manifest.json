@@ -1,0 +1,15 @@
+{
+  "name": "2027 BE·DO·HAVE 대시보드",
+  "short_name": "2027 BDH",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F9F5EE",
+  "theme_color": "#2B5443",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="2027 BDH">
+<meta name="theme-color" content="#F9F5EE">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<title>2027 BE·DO·HAVE 대시보드</title>
+<style>
+:root {
+  --ground: #F9F5EE;
+  --card: #FFFFFF;
+  --fill: #F2ECE1;
+  --text: #221F1C;
+  --quiet: #665F56;
+  --faint: #9A9185;
+  --key: #2B5443;
+  --on-key: #FFFFFF;
+  --sage: #3E765E;
+  --sage-soft: #E8F2EC;
+  --gold: #B6863E;
+  --gold-soft: #F9F1E2;
+  --terra: #BA6A52;
+  --terra-soft: #F9ECE7;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ground: #151412;
+    --card: #1F1E1B;
+    --fill: rgba(255,255,255,.08);
+    --text: #F6F2EB;
+    --quiet: #BEB7AC;
+    --faint: #847D73;
+    --key: #6DB394;
+    --on-key: #111915;
+    --sage: #6DB394;
+    --sage-soft: rgba(109,179,148,.16);
+    --gold: #E0B46C;
+    --gold-soft: rgba(224,180,108,.16);
+    --terra: #E28E76;
+    --terra-soft: rgba(226,142,118,.16);
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow-x: hidden; }
+body {
+  background: var(--ground);
+  color: var(--text);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  -webkit-tap-highlight-color: transparent;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom));
+}
+.glyph {
+  width: 19px;
+  height: 19px;
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 16px 16px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+@media (min-width: 780px) {
+  .wrap { padding: 24px 28px 0; gap: 18px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+}
+.two-col { display: flex; flex-direction: column; gap: 14px; }
+@media (min-width: 780px) { .two-col { display: grid; } }
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.title {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--quiet);
+}
+.month-pill {
+  background: var(--card);
+  border-radius: 999px;
+  padding: 4px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.icon-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  min-width: 36px;
+  min-height: 36px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.icon-btn:active { background: var(--fill); transform: scale(.94); }
+.month-lbl {
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 6px;
+  white-space: nowrap;
+}
+
+.hero {
+  background: linear-gradient(135deg, #1E352B 0%, #315948 100%);
+  border-radius: 22px;
+  padding: 20px;
+  color: #FFFFFF;
+}
+.hero-kicker {
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: rgba(255,255,255,.78);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+@media (min-width: 680px) {
+  .hero-grid { grid-template-columns: repeat(4, 1fr); }
+}
+.h-stat {
+  background: rgba(255,255,255,.13);
+  border-radius: 14px;
+  padding: 12px;
+  min-width: 0;
+}
+.h-stat small {
+  display: block;
+  font-size: 11px;
+  color: rgba(255,255,255,.75);
+}
+.h-stat b {
+  display: block;
+  font-size: 20px;
+  font-weight: 700;
+  margin-top: 3px;
+  letter-spacing: -0.02em;
+}
+.h-stat span {
+  display: block;
+  font-size: 11px;
+  color: rgba(255,255,255,.72);
+  margin-top: 2px;
+}
+
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  background: var(--card);
+  padding: 5px;
+  border-radius: 14px;
+}
+.tab-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tab-btn.active { background: var(--key); color: var(--on-key); }
+.tab-btn:active { transform: scale(.97); }
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 18px;
+  min-width: 0;
+}
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.card-title { margin: 0; font-size: 16px; font-weight: 700; }
+.card-meta { font-size: 12px; color: var(--quiet); }
+
+.poster-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+}
+
+.prog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.prog-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.prog-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  gap: 8px;
+}
+.prog-top b { font-weight: 600; }
+.prog-top span { color: var(--quiet); font-weight: 600; white-space: nowrap; }
+.bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--fill);
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 220ms ease-out;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--quiet);
+}
+.input, .select, .textarea {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--text);
+  font-family: inherit;
+  font-size: 15px;
+  border-radius: 12px;
+  padding: 11px 12px;
+  min-height: 44px;
+  width: 100%;
+  outline: none;
+}
+.input:focus, .select:focus, .textarea:focus {
+  box-shadow: 0 0 0 2px var(--key);
+}
+.textarea { min-height: 78px; resize: vertical; line-height: 1.45; }
+
+.check-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.toggle-chip {
+  appearance: none;
+  border: 0;
+  background: var(--fill);
+  color: var(--quiet);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 42px;
+  padding: 0 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.toggle-chip.active { background: var(--key); color: var(--on-key); }
+
+.cta-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--key);
+  color: var(--on-key);
+  text-decoration: none;
+  font-size: 15px;
+  font-weight: 600;
+  min-height: 48px;
+  border-radius: 14px;
+  margin-top: 14px;
+}
+.cta-link:active { transform: scale(.98); }
+
+.svg-chart { width: 100%; height: 155px; display: block; }
+.empty { text-align: center; color: var(--quiet); font-size: 13px; padding: 24px 8px; }
+
+.tbl-wrap { overflow-x: auto; min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { padding: 10px 6px; text-align: right; white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--quiet); font-weight: 600; font-size: 12px; }
+
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+<symbol id="glyph-chevron-left" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></symbol>
+<symbol id="glyph-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="glyph-target" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></symbol>
+<symbol id="glyph-check-circle" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+</svg>
+
+<div class="wrap">
+  <header class="topbar">
+    <div>
+      <h1 class="title">2027 BE·DO·HAVE 대시보드</h1>
+      <p class="sub">월별 결과치 기록 · 매일 새벽 05:30 알람 연동</p>
+    </div>
+    <div class="month-pill" aria-label="월 이동">
+      <button class="icon-btn" id="prevMo" aria-label="이전 달">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-left"></use></svg>
+      </button>
+      <span class="month-lbl" id="moLabel">2027-01</span>
+      <button class="icon-btn" id="nextMo" aria-label="다음 달">
+        <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-right"></use></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" aria-label="핵심 지표 요약">
+    <p class="hero-kicker">
+      <svg class="glyph" style="width:14px;height:14px" aria-hidden="true"><use href="#glyph-target"></use></svg>
+      <span id="heroMonthText">2027년 1월 누적 현황</span>
+    </p>
+    <div class="hero-grid">
+      <div class="h-stat"><small>통합 팔로워</small><b id="stFollowers">0명</b><span id="stFollowersSub">목표 10,000명</span></div>
+      <div class="h-stat"><small>누적 감량</small><b id="stLoss">0.0kg</b><span id="stLossSub">목표 -24kg</span></div>
+      <div class="h-stat"><small>PM 직급</small><b id="stRank">도전 중</b><span id="stCarSub">에이스맨 목표</span></div>
+      <div class="h-stat"><small>전자책·효도</small><b id="stBooks">0 / 3권</b><span id="stMomSub">엄마 0 / 1,000만</span></div>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="board" role="tab">비전 보드</button>
+    <button class="tab-btn" data-tab="log" role="tab">월별 기록</button>
+    <button class="tab-btn" data-tab="chart" role="tab">추이 그래프</button>
+  </nav>
+
+  <!-- TAB 1: VISION BOARD + 10 HAVE PROGRESS -->
+  <main id="tab-board">
+    <div class="two-col">
+      <section class="card" style="padding:12px">
+        <img class="poster-img" src="vision_board.jpg" alt="2027 BE DO HAVE 비전 보드">
+      </section>
+      <section class="card">
+        <div class="card-head">
+          <h2 class="card-title">10가지 HAVE 달성률</h2>
+          <span class="card-meta" id="haveDoneCount">0 / 10 완료</span>
+        </div>
+        <div class="prog-list" id="haveProgress"></div>
+        <a class="cta-link" href="#" onclick="copyBdh();return false;">
+          <svg class="glyph" style="width:18px;height:18px" aria-hidden="true"><use href="#glyph-check-circle"></use></svg>
+          이달 수치 복사하기 (피클에 붙여넣기)
+        </a>
+      </section>
+    </div>
+  </main>
+
+  <!-- TAB 2: MONTHLY INPUT -->
+  <section id="tab-log" class="hidden">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">사업 · 콘텐츠 · 팔로워</h2>
+          <span class="card-meta" id="saveStatus">자동 저장</span>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="fThreads">스레드 팔로워</label><input class="input" id="fThreads" type="number" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="fInsta">인스타 팔로워</label><input class="input" id="fInsta" type="number" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="fTiktok">틱톡 팔로워</label><input class="input" id="fTiktok" type="number" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="fClip">네이버 클립</label><input class="input" id="fClip" type="number" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="field-grid" style="margin-top:10px">
+          <div class="field">
+            <label for="fRank">PM 직급</label>
+            <select class="select" id="fRank">
+              <option value="">선택</option>
+              <option value="M">M</option>
+              <option value="SM">SM</option>
+              <option value="MM">MM</option>
+              <option value="IM">IM</option>
+              <option value="IMM">IMM</option>
+              <option value="VP">VP 달성</option>
+            </select>
+          </div>
+          <div class="field"><label for="fPmLeads">이달 PM 신규 문의·상담</label><input class="input" id="fPmLeads" type="number" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="fBooks">전자책 발행 권수 (0~3)</label><input class="input" id="fBooks" type="number" min="0" max="3" inputmode="numeric" placeholder="0"></div>
+          <div class="field"><label for="fBookRev">전자책·부수입 (만 원)</label><input class="input" id="fBookRev" type="number" inputmode="numeric" placeholder="0"></div>
+        </div>
+        <div class="field" style="margin-top:10px">
+          <label for="fInsights">이달 1일 1인사이트 작성 편수</label>
+          <input class="input" id="fInsights" type="number" inputmode="numeric" placeholder="목표: 25~30편">
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">건강 · 재무 · 개인 6대 목표</h2>
+          <span class="card-meta">나만 보는 비공개 기록</span>
+        </div>
+        <div class="field-grid">
+          <div class="field"><label for="fStartWt">기준 시작 체중 (kg)</label><input class="input" id="fStartWt" type="number" step="0.1" inputmode="decimal" placeholder="12/26 측정값"></div>
+          <div class="field"><label for="fWt">이달 체중 (kg)</label><input class="input" id="fWt" type="number" step="0.1" inputmode="decimal" placeholder="예: 65.0"></div>
+          <div class="field"><label for="fRun">최장 러닝 거리 (km)</label><input class="input" id="fRun" type="number" step="0.1" inputmode="decimal" placeholder="5.0 → 10.0"></div>
+          <div class="field"><label for="fDebtPct">재무 목표 달성 (%)</label><input class="input" id="fDebtPct" type="number" min="0" max="100" inputmode="numeric" placeholder="0~100"></div>
+          <div class="field"><label for="fMom">엄마 효도 적립 (만 원)</label><input class="input" id="fMom" type="number" inputmode="numeric" placeholder="목표: 1000"></div>
+          <div class="field"><label for="fHousePct">방 4개 집 이사 준비 (%)</label><input class="input" id="fHousePct" type="number" min="0" max="100" inputmode="numeric" placeholder="0~100"></div>
+        </div>
+        <div class="check-row">
+          <button type="button" class="toggle-chip" id="tgCar">에이스맨 달성</button>
+          <button type="button" class="toggle-chip" id="tgHallasan">한라산 등반 완료</button>
+          <button type="button" class="toggle-chip" id="tgMarathon">10km 완주 완료</button>
+        </div>
+        <div class="field" style="margin-top:12px">
+          <label for="fMemo">이달 총평 · 다음 달 집중할 1가지</label>
+          <textarea class="textarea" id="fMemo" placeholder="잘 된 점, 아쉽거나 조정할 전략 1~2줄"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: CHARTS & TABLE -->
+  <section id="tab-chart" class="hidden">
+    <div class="two-col">
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">통합 팔로워 추이</h2>
+          <span class="card-meta">목표 10,000명</span>
+        </div>
+        <div id="folChartWrap"></div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">체중 감량 추이</h2>
+          <span class="card-meta">목표 -24kg</span>
+        </div>
+        <div id="wtChartWrap"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:14px">
+      <div class="card-head">
+        <h2 class="card-title">월별 결과 요약표</h2>
+        <span class="card-meta">2026-12 ~ 2027-12</span>
+      </div>
+      <div class="tbl-wrap" id="summaryTable"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+(function() {
+  const MONTHS = [
+    '2026-12','2027-01','2027-02','2027-03','2027-04','2027-05','2027-06',
+    '2027-07','2027-08','2027-09','2027-10','2027-11','2027-12'
+  ];
+  const now = new Date();
+  const ymNow = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}`;
+  let curMonth = MONTHS.includes(ymNow) ? ymNow : '2027-01';
+  let activeTab = sessionStorage.getItem('bdh_tab') || 'board';
+
+  // LocalStorage per-field key
+  const key = (m, f) => `bdh_${m}_${f}`;
+  const get = (m, f) => localStorage.getItem(key(m, f)) || '';
+  const getNum = (m, f) => {
+    const v = parseFloat(get(m, f));
+    return isNaN(v) ? 0 : v;
+  };
+  const set = (m, f, val) => {
+    if (val === '' || val === null || val === undefined) localStorage.removeItem(key(m, f));
+    else localStorage.setItem(key(m, f), String(val));
+  };
+  const totalFollowers = m => getNum(m,'threads') + getNum(m,'insta') + getNum(m,'tiktok') + getNum(m,'clip');
+
+  function getStartWt() {
+    const v = parseFloat(localStorage.getItem('bdh_cfg_start_wt') || '');
+    return isNaN(v) ? 0 : v;
+  }
+
+  function renderHeroAndProgress() {
+    document.getElementById('moLabel').textContent = curMonth;
+    const [y, mm] = curMonth.split('-');
+    document.getElementById('heroMonthText').textContent = `${y}년 ${parseInt(mm,10)}월 기준 현황`;
+
+    const fol = totalFollowers(curMonth);
+    const wt = getNum(curMonth, 'wt');
+    const startWt = getStartWt();
+    const loss = (startWt > 0 && wt > 0) ? (startWt - wt) : 0;
+    const rank = get(curMonth, 'rank');
+    const books = getNum(curMonth, 'books');
+    const mom = getNum(curMonth, 'mom');
+    const debt = Math.min(100, Math.max(0, getNum(curMonth, 'debt')));
+    const house = Math.min(100, Math.max(0, getNum(curMonth, 'house')));
+    const run = getNum(curMonth, 'run');
+    const car = get(curMonth, 'car') === '1';
+    const hallasan = get(curMonth, 'hallasan') === '1';
+    const marathon = get(curMonth, 'marathon') === '1';
+
+    document.getElementById('stFollowers').textContent = `${fol.toLocaleString()}명`;
+    document.getElementById('stFollowersSub').textContent = `${Math.min(100, Math.round(fol/100))}% · 목표 1만`;
+    document.getElementById('stLoss').textContent = `${loss >= 0 ? '-' : '+'}${Math.abs(loss).toFixed(1)}kg`;
+    document.getElementById('stLossSub').textContent = startWt > 0 ? `기준 ${startWt}kg` : '기준 체중 입력 필요';
+    document.getElementById('stRank').textContent = rank || '도전 중';
+    document.getElementById('stCarSub').textContent = car ? '에이스맨 달성!' : '에이스맨 목표';
+    document.getElementById('stBooks').textContent = `${books} / 3권`;
+    document.getElementById('stMomSub').textContent = `엄마 ${mom.toLocaleString()} / 1,000만`;
+
+    const rankMap = { '':0, 'M':15, 'SM':30, 'MM':45, 'IM':60, 'IMM':80, 'VP':100 };
+    const items = [
+      { label: 'PM VP를 달성했다', pct: rankMap[rank] || 0, txt: rank || '0%', col: 'var(--sage)' },
+      { label: '피엠 카보너스 에이스맨', pct: car ? 100 : (rank === 'VP' ? 85 : rankMap[rank] || 0), txt: car ? '완료' : '진행', col: 'var(--sage)' },
+      { label: '건강하게 -24kg 감량', pct: Math.min(100, Math.max(0, Math.round((loss / 24) * 100))), txt: `${Math.max(0,loss).toFixed(1)} / 24kg`, col: 'var(--gold)' },
+      { label: '통합 1만 팔로워', pct: Math.min(100, Math.round((fol / 10000) * 100)), txt: `${fol.toLocaleString()} / 1만`, col: 'var(--sage)' },
+      { label: '전자책 3권 발행·판매', pct: Math.min(100, Math.round((books / 3) * 100)), txt: `${books} / 3권`, col: 'var(--gold)' },
+      { label: '방 4개 집 이사', pct: house, txt: `${house}%`, col: 'var(--terra)' },
+      { label: '제주도 한라산 등반', pct: hallasan ? 100 : 0, txt: hallasan ? '완료' : '도전', col: 'var(--sage)' },
+      { label: '엄마께 1천만 원 드리기', pct: Math.min(100, Math.round((mom / 1000) * 100)), txt: `${mom.toLocaleString()} / 1,000만`, col: 'var(--terra)' },
+      { label: '미니미니와 10km 마라톤', pct: marathon ? 100 : Math.min(95, Math.round((run / 10) * 100)), txt: marathon ? '완주' : `${run || 5} / 10km`, col: 'var(--gold)' },
+      { label: '재무 자유 달성', pct: debt, txt: `${debt}%`, col: 'var(--terra)' },
+    ];
+    const doneCnt = items.filter(x => x.pct >= 100).length;
+    document.getElementById('haveDoneCount').textContent = `${doneCnt} / 10 완료`;
+    document.getElementById('haveProgress').innerHTML = items.map(it => `
+      <div class="prog-row">
+        <div class="prog-top"><b>${it.label}</b><span>${it.txt}</span></div>
+        <div class="bar-track"><div class="bar-fill" style="width:${it.pct}%;background:${it.col}"></div></div>
+      </div>
+    `).join('');
+  }
+
+  function renderInputs() {
+    document.getElementById('fThreads').value = get(curMonth, 'threads');
+    document.getElementById('fInsta').value = get(curMonth, 'insta');
+    document.getElementById('fTiktok').value = get(curMonth, 'tiktok');
+    document.getElementById('fClip').value = get(curMonth, 'clip');
+    document.getElementById('fRank').value = get(curMonth, 'rank');
+    document.getElementById('fPmLeads').value = get(curMonth, 'leads');
+    document.getElementById('fBooks').value = get(curMonth, 'books');
+    document.getElementById('fBookRev').value = get(curMonth, 'rev');
+    document.getElementById('fInsights').value = get(curMonth, 'insights');
+    document.getElementById('fStartWt').value = localStorage.getItem('bdh_cfg_start_wt') || '';
+    document.getElementById('fWt').value = get(curMonth, 'wt');
+    document.getElementById('fRun').value = get(curMonth, 'run');
+    document.getElementById('fDebtPct').value = get(curMonth, 'debt');
+    document.getElementById('fMom').value = get(curMonth, 'mom');
+    document.getElementById('fHousePct').value = get(curMonth, 'house');
+    document.getElementById('fMemo').value = get(curMonth, 'memo');
+    document.getElementById('tgCar').classList.toggle('active', get(curMonth, 'car') === '1');
+    document.getElementById('tgHallasan').classList.toggle('active', get(curMonth, 'hallasan') === '1');
+    document.getElementById('tgMarathon').classList.toggle('active', get(curMonth, 'marathon') === '1');
+  }
+
+  function drawLineChart(wrapId, pts, goalVal, goalLabel, color) {
+    const wrap = document.getElementById(wrapId);
+    if (pts.length === 0) {
+      wrap.innerHTML = '<div class="empty">월별 기록 탭에서 수치를 입력하면 그래프가 자동으로 그려져요.</div>';
+      return;
+    }
+    if (pts.length === 1) {
+      wrap.innerHTML = `<div class="empty">첫 기록 ${pts[0].label}: ${pts[0].v.toLocaleString()} 저장됨! 다음 달부터 추세선이 이어져요.</div>`;
+      return;
+    }
+    const vals = pts.map(p => p.v);
+    if (goalVal !== null) vals.push(goalVal);
+    const minV = Math.min(...vals);
+    const maxV = Math.max(...vals);
+    const span = Math.max(maxV - minV, 1);
+    const W = 460, H = 150, pad = 26;
+    const x = i => pad + (i / (pts.length - 1)) * (W - pad * 2);
+    const y = v => H - pad - ((v - minV) / span) * (H - pad * 2);
+    const d = pts.map((p, i) => `${i===0?'M':'L'}${x(i).toFixed(1)},${y(p.v).toFixed(1)}`).join(' ');
+    const gLine = goalVal !== null
+      ? `<line x1="${pad}" y1="${y(goalVal).toFixed(1)}" x2="${W-pad}" y2="${y(goalVal).toFixed(1)}" stroke="${color}" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.65"/>
+         <text x="${W-pad}" y="${(y(goalVal)-6).toFixed(1)}" text-anchor="end" fill="${color}" font-size="11">${goalLabel}</text>`
+      : '';
+    const dots = pts.map((p, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(p.v).toFixed(1)}" r="4" fill="${color}"/>`).join('');
+    wrap.innerHTML = `<svg class="svg-chart" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">${gLine}<path d="${d}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>${dots}</svg>`;
+  }
+
+  function renderCharts() {
+    const folPts = [];
+    const wtPts = [];
+    const rows = [];
+    for (const m of MONTHS) {
+      const f = totalFollowers(m);
+      const w = getNum(m, 'wt');
+      const r = get(m, 'rank');
+      const b = getNum(m, 'books');
+      const debt = getNum(m, 'debt');
+      const mom = getNum(m, 'mom');
+      if (f > 0) folPts.push({ label: m.slice(2), v: f });
+      if (w > 0) wtPts.push({ label: m.slice(2), v: w });
+      if (f > 0 || w > 0 || r || b > 0 || debt > 0 || mom > 0) {
+        rows.push(`<tr><td>${m}</td><td>${f ? f.toLocaleString() : '-'}</td><td>${w ? w+'kg' : '-'}</td><td>${r || '-'}</td><td>${b}/3</td><td>${debt ? debt+'%' : '-'}</td><td>${mom ? mom+'만' : '-'}</td></tr>`);
+      }
+    }
+    drawLineChart('folChartWrap', folPts, 10000, '목표 10,000', 'var(--sage)');
+    const startWt = getStartWt();
+    drawLineChart('wtChartWrap', wtPts, startWt > 24 ? startWt - 24 : null, startWt > 24 ? `목표 ${(startWt-24).toFixed(1)}kg` : '', 'var(--gold)');
+    const tbl = document.getElementById('summaryTable');
+    if (rows.length === 0) {
+      tbl.innerHTML = '<div class="empty">아직 입력된 월별 기록이 없어요.</div>';
+    } else {
+      tbl.innerHTML = `<table><thead><tr><th>월</th><th>팔로워</th><th>체중</th><th>직급</th><th>전자책</th><th>재무</th><th>엄마</th></tr></thead><tbody>${rows.join('')}</tbody></table>`;
+    }
+  }
+
+  let stTimer = null;
+  function saved() {
+    const el = document.getElementById('saveStatus');
+    el.textContent = '저장됨';
+    clearTimeout(stTimer);
+    stTimer = setTimeout(() => { el.textContent = '자동 저장'; }, 1200);
+  }
+
+  function bindInput(id, field, isCfg) {
+    document.getElementById(id).addEventListener('input', e => {
+      const v = e.target.value.trim();
+      if (isCfg) {
+        if (v) localStorage.setItem(field, v);
+        else localStorage.removeItem(field);
+      } else {
+        set(curMonth, field, v);
+      }
+      renderHeroAndProgress();
+      if (activeTab === 'chart') renderCharts();
+      saved();
+    });
+  }
+  bindInput('fThreads', 'threads');
+  bindInput('fInsta', 'insta');
+  bindInput('fTiktok', 'tiktok');
+  bindInput('fClip', 'clip');
+  bindInput('fRank', 'rank');
+  bindInput('fPmLeads', 'leads');
+  bindInput('fBooks', 'books');
+  bindInput('fBookRev', 'rev');
+  bindInput('fInsights', 'insights');
+  bindInput('fStartWt', 'bdh_cfg_start_wt', true);
+  bindInput('fWt', 'wt');
+  bindInput('fRun', 'run');
+  bindInput('fDebtPct', 'debt');
+  bindInput('fMom', 'mom');
+  bindInput('fHousePct', 'house');
+  bindInput('fMemo', 'memo');
+
+  document.getElementById('fRank').addEventListener('change', e => {
+    set(curMonth, 'rank', e.target.value);
+    renderHeroAndProgress();
+    saved();
+  });
+
+  [['tgCar','car'],['tgHallasan','hallasan'],['tgMarathon','marathon']].forEach(([id, field]) => {
+    document.getElementById(id).addEventListener('click', () => {
+      const on = get(curMonth, field) === '1';
+      set(curMonth, field, on ? '' : '1');
+      document.getElementById(id).classList.toggle('active', !on);
+      renderHeroAndProgress();
+      saved();
+    });
+  });
+
+  document.getElementById('prevMo').addEventListener('click', () => {
+    const idx = MONTHS.indexOf(curMonth);
+    if (idx > 0) { curMonth = MONTHS[idx-1]; renderAll(); }
+  });
+  document.getElementById('nextMo').addEventListener('click', () => {
+    const idx = MONTHS.indexOf(curMonth);
+    if (idx < MONTHS.length - 1) { curMonth = MONTHS[idx+1]; renderAll(); }
+  });
+
+  function switchTab(name) {
+    activeTab = name;
+    sessionStorage.setItem('bdh_tab', name);
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+    ['board','log','chart'].forEach(t => document.getElementById('tab-'+t).classList.toggle('hidden', t !== name));
+    if (name === 'chart') renderCharts();
+  }
+  document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+
+  function renderAll() {
+    renderHeroAndProgress();
+    renderInputs();
+    if (activeTab === 'chart') renderCharts();
+  }
+  renderAll();
+  switchTab(activeTab);
+
+  window.copyBdh = function() {
+    const fol = totalFollowers(curMonth);
+    const wt = getNum(curMonth, "wt");
+    const rank = get(curMonth, "rank") || "-";
+    const books = getNum(curMonth, "books");
+    const mom = getNum(curMonth, "mom");
+    const debt = getNum(curMonth, "debt");
+    const txt = `[2027 BE·DO·HAVE ${curMonth}]\n팔로워: ${fol.toLocaleString()}명 / 체중: ${wt || "-"}kg / PM직급: ${rank}\n전자책: ${books}/3권 / 엄마효도: ${mom}만 / 재무: ${debt}%`;
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt);
+    const el = document.getElementById("saveStatus");
+    if (el) el.textContent = "수치 복사됨!";
+  };
+})();
+</script>
+</body>
+</html>
